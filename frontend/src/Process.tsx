@@ -163,7 +163,7 @@ function StageVisual({ kind }: { kind: StageKind }) {
   }
 
   return (
-    <div className="sv" aria-hidden="true">
+    <div className="sv sv-report" aria-hidden="true">
       <div className="sv-bar">
         <span className="sv-dots">
           <i />
@@ -174,22 +174,58 @@ function StageVisual({ kind }: { kind: StageKind }) {
         <span className="sv-pill sv-pill-run">complete</span>
       </div>
       <div className="sv-body">
-        <div className="sv-report-row">
-          <span className="sv-urg sv-urg-high">High</span>
+        <div className="sv-report-summary">
           <div>
-            <strong>Hardcoded secret</strong>
-            <span>src/config.ts:3</span>
+            <span className="sv-report-num">3</span>
+            <span className="sv-report-label">Findings</span>
+          </div>
+          <div>
+            <span className="sv-report-num">1</span>
+            <span className="sv-report-label">High priority</span>
+          </div>
+          <div>
+            <span className="sv-report-num">3</span>
+            <span className="sv-report-label">Fix prompts</span>
           </div>
         </div>
-        <div className="sv-report-row">
-          <span className="sv-urg sv-urg-med">Medium</span>
-          <div>
-            <strong>Vulnerable package</strong>
-            <span>demo-package@1.0.0</span>
+
+        <div className="sv-report-head">
+          <span>Findings</span>
+          <span>Ranked by urgency</span>
+        </div>
+
+        <div className="sv-report-list">
+          <div className="sv-report-row sv-report-row-high">
+            <span className="sv-urg sv-urg-high">High</span>
+            <div>
+              <strong>Hardcoded secret</strong>
+              <span>src/config.ts:3</span>
+            </div>
+            <span className="sv-report-tool">Gitleaks</span>
+          </div>
+          <div className="sv-report-row sv-report-row-med">
+            <span className="sv-urg sv-urg-med">Medium</span>
+            <div>
+              <strong>Vulnerable package</strong>
+              <span>demo-package@1.0.0</span>
+            </div>
+            <span className="sv-report-tool">OSV</span>
+          </div>
+          <div className="sv-report-row sv-report-row-low">
+            <span className="sv-urg sv-urg-low">Low</span>
+            <div>
+              <strong>Risky pattern</strong>
+              <span>src/render.ts:4</span>
+            </div>
+            <span className="sv-report-tool">Semgrep</span>
           </div>
         </div>
+
         <div className="sv-fix">
-          <span className="sv-mini">Copyable fix prompt</span>
+          <div className="sv-fix-head">
+            <span className="sv-mini">Copyable fix prompt</span>
+            <span className="sv-fix-copy">Copy</span>
+          </div>
           <p>Revoke and replace this key first. Deleting it from the code is not enough.</p>
         </div>
       </div>
@@ -346,7 +382,7 @@ function PinnedProcess() {
               }}
               className="stage"
             >
-              <div className="stage-inner rv" data-reveal>
+              <div className="stage-inner">
                 <StageCopy stage={stage} />
               </div>
             </article>
