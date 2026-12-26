@@ -1,0 +1,22 @@
+[
+  {
+    "finding_id": "fake-key:gitleaks",
+    "truth": "real",
+    "section": "active"
+  },
+  {
+    "finding_id": "outdated-package:osv",
+    "truth": "real",
+    "section": "active"
+  },
+  {
+    "finding_id": "eval-xss:eval",
+    "truth": "real",
+    "section": "active"
+  },
+  {
+    "finding_id": "eval-xss:inner-html",
+    "truth": "real",
+    "section": "active"
+  }
+]
