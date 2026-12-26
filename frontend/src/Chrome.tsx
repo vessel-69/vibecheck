@@ -2,12 +2,18 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Check } from "./Icons";
 
-function BrandMark() {
+export function BrandMark({
+  width = 17,
+  height = 19,
+}: {
+  width?: number;
+  height?: number;
+}) {
   return (
     <svg
       viewBox="0 0 18 20"
-      width={17}
-      height={19}
+      width={width}
+      height={height}
       aria-hidden="true"
       focusable="false"
     >

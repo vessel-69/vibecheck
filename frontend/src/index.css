@@ -958,8 +958,45 @@
   pointer-events: none;
 }
 
+.footer-wordmark {
+  position: relative;
+  width: max-content;
+  max-width: 100%;
+  margin: clamp(42px, 7vw, 92px) auto clamp(18px, 2.5vw, 32px);
+  user-select: none;
+  pointer-events: none;
+}
+.footer-wordmark-base,
+.footer-wordmark-dots {
+  display: block;
+  color: inherit;
+  font-family: var(--font-sans);
+  font-size: clamp(4.25rem, 16.5vw, 16rem);
+  font-weight: 500;
+  letter-spacing: -0.065em;
+  line-height: 0.84;
+  white-space: nowrap;
+}
+.footer-wordmark-base {
+  color: #dcdcd8;
+}
+.footer-wordmark-dots {
+  position: absolute;
+  inset: 0;
+  color: transparent;
+  background-image: radial-gradient(circle, rgba(17, 17, 17, 0.85) 1.1px, transparent 1.6px);
+  background-size: 7px 7px;
+  -webkit-background-clip: text;
+  background-clip: text;
+  clip-path: inset(67% 0 0 0);
+  opacity: 0.5;
+}
+
 /* Responsive */
 @media (max-width: 760px) {
+  .footer-wordmark {
+    margin-top: 44px;
+  }
   .k-copy {
     top: 20%;
   }

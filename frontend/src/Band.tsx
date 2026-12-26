@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { BrandMark } from "./Chrome";
 import { ArrowUpRight } from "./Icons";
 import { getRuntimeConfig, llmDisclosure } from "./lib";
 
@@ -142,40 +143,187 @@ export function Band({ reduced }: { reduced: boolean }) {
   );
 }
 
+const FOOTER_GROUPS = [
+  {
+    title: "Scan",
+    links: [
+      { label: "What it checks", href: "#checks", external: false },
+      { label: "How it works", href: "#process", external: false },
+      { label: "Start a scan", href: "#scan", external: false },
+    ],
+  },
+  {
+    title: "Project",
+    links: [
+      {
+        label: "README",
+        href: "https://github.com/vessel-69/vibecheck#readme",
+        external: true,
+      },
+      {
+        label: "Agent guide",
+        href: "https://github.com/vessel-69/vibecheck/blob/main/AGENTS.md",
+        external: true,
+      },
+      {
+        label: "Security policy",
+        href: "https://github.com/vessel-69/vibecheck/blob/main/SECURITY.md",
+        external: true,
+      },
+      {
+        label: "MIT license",
+        href: "https://github.com/vessel-69/vibecheck/blob/main/LICENSE",
+        external: true,
+      },
+    ],
+  },
+  {
+    title: "Connect",
+    links: [
+      {
+        label: "GitHub",
+        href: "https://github.com/vessel-69/vibecheck",
+        external: true,
+      },
+      {
+        label: "Issues",
+        href: "https://github.com/vessel-69/vibecheck/issues",
+        external: true,
+      },
+      {
+        label: "Report a vulnerability",
+        href: "https://github.com/vessel-69/vibecheck/security/advisories/new",
+        external: true,
+      },
+    ],
+  },
+];
+
 export function SiteFooter() {
   const config = getRuntimeConfig();
   return (
-    <footer id="privacy" className="scroll-mt-24 border-t border-edge bg-canvas-deep">
-      <div className="shell grid gap-8 py-10 md:grid-cols-[1.05fr_1.05fr_auto] md:gap-12">
-        <div>
-          <p className="m-0 font-mono text-xs uppercase tracking-[0.16em] text-ink-faint">
-            Disclaimer
-          </p>
-          <p className="mt-2.5 mb-0 max-w-[48ch] text-sm leading-[1.65] text-ink-muted">
-            No findings does not mean the app is secure. VibeCheck is a static
-            scanner, not a penetration test.
-          </p>
-        </div>
-        <div>
-          <p className="m-0 font-mono text-xs uppercase tracking-[0.16em] text-ink-faint">
-            Privacy
-          </p>
-          <p className="mt-2.5 mb-0 max-w-[52ch] text-sm leading-[1.65] text-ink-muted">
-            {llmDisclosure(config)}
-          </p>
-        </div>
-        <div className="md:text-right">
+    <footer
+      id="footer"
+      className="relative overflow-hidden border-t border-edge bg-canvas"
+    >
+      <div className="shell pt-[clamp(44px,5vw,72px)]">
+        <div className="flex flex-col gap-7 rounded-[20px] border border-edge bg-panel p-[clamp(22px,3.4vw,38px)] shadow-[0_1px_2px_rgba(17,17,17,0.04)] md:flex-row md:items-center md:justify-between">
+          <div>
+            <p className="m-0 text-[clamp(1.15rem,1.9vw,1.45rem)] font-medium tracking-[-0.025em] text-ink">
+              Scan before you share.
+            </p>
+            <p className="mt-2.5 mb-0 max-w-[46ch] text-sm leading-[1.55] text-ink-muted">
+              Leaked secrets, vulnerable packages, and risky patterns, checked
+              before you ship. One report, raw or explained.
+            </p>
+          </div>
           <a
-            className="inline-flex min-h-11 items-center gap-1.5 text-sm text-ink-soft no-underline transition-colors hover:text-ink"
-            href="https://github.com/vessel-69/vibecheck"
+            className="inline-flex min-h-11 shrink-0 items-center justify-center self-start rounded-full bg-ink px-5 text-[13.5px] font-medium text-white no-underline transition-transform duration-200 hover:-translate-y-px md:self-auto"
+            href="#scan"
+          >
+            Run a scan
+          </a>
+        </div>
+
+        <div className="mt-[clamp(48px,6vw,76px)] grid gap-10 md:grid-cols-[minmax(0,1.5fr)_repeat(3,minmax(0,1fr))] lg:gap-14">
+          <div>
+            <a
+              className="inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold tracking-[-0.01em] text-ink no-underline"
+              href="#hero"
+              aria-label="VibeCheck back to top"
+            >
+              <BrandMark width={18} height={20} />
+              VibeCheck
+            </a>
+            <p className="mt-3 mb-0 max-w-[28ch] text-sm leading-[1.6] text-ink-muted">
+              Static security scans for JavaScript and TypeScript apps.
+            </p>
+            <p className="mt-2.5 mb-0 text-sm text-ink-muted">
+              © 2026 VibeCheck
+            </p>
+          </div>
+
+          <nav aria-label="Footer" className="contents">
+            {FOOTER_GROUPS.map((group) => (
+              <div key={group.title}>
+                <h3 className="m-0 text-[13px] font-medium text-ink-faint">
+                  {group.title}
+                </h3>
+                <ul className="mt-3 grid list-none gap-0.5 p-0">
+                  {group.links.map((link) => (
+                    <li key={link.label}>
+                      <a
+                        className="inline-flex min-h-11 items-center text-sm text-ink-soft no-underline transition-colors hover:text-ink"
+                        href={link.href}
+                        {...(link.external
+                          ? { target: "_blank", rel: "noreferrer noopener" }
+                          : {})}
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
+        </div>
+
+        <div className="mt-[clamp(40px,5vw,64px)] grid gap-6 border-t border-edge pt-7 md:grid-cols-2 md:gap-12">
+          <div id="disclaimer" className="scroll-mt-24">
+            <p className="m-0 text-[12px] font-medium uppercase tracking-[0.14em] text-ink-faint">
+              Disclaimer
+            </p>
+            <p className="mt-2 mb-0 max-w-[50ch] text-[13px] leading-[1.6] text-ink-muted">
+              No findings does not mean the app is secure. VibeCheck is a
+              static scanner, not a penetration test.
+            </p>
+          </div>
+          <div id="privacy" className="scroll-mt-24">
+            <p className="m-0 text-[12px] font-medium uppercase tracking-[0.14em] text-ink-faint">
+              Privacy
+            </p>
+            <p className="mt-2 mb-0 max-w-[52ch] text-[13px] leading-[1.6] text-ink-muted">
+              {llmDisclosure(config)}
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-4 flex flex-wrap gap-x-6 text-[13px] text-ink-muted">
+          <a
+            className="inline-flex min-h-11 items-center no-underline transition-colors hover:text-ink"
+            href="#privacy"
+          >
+            Privacy
+          </a>
+          <a
+            className="inline-flex min-h-11 items-center no-underline transition-colors hover:text-ink"
+            href="#disclaimer"
+          >
+            Disclaimer
+          </a>
+          <a
+            className="inline-flex min-h-11 items-center no-underline transition-colors hover:text-ink"
+            href="https://github.com/vessel-69/vibecheck/blob/main/SECURITY.md"
             target="_blank"
             rel="noreferrer noopener"
           >
-            GitHub
-            <ArrowUpRight width={14} height={14} />
+            Security
           </a>
-          <p className="m-0 font-mono text-xs text-ink-faint">MIT licensed</p>
+          <a
+            className="inline-flex min-h-11 items-center no-underline transition-colors hover:text-ink"
+            href="https://github.com/vessel-69/vibecheck/blob/main/LICENSE"
+            target="_blank"
+            rel="noreferrer noopener"
+          >
+            License
+          </a>
         </div>
+      </div>
+
+      <div className="footer-wordmark" aria-hidden="true">
+        <span className="footer-wordmark-base">vibecheck</span>
+        <span className="footer-wordmark-dots">vibecheck</span>
       </div>
     </footer>
   );
