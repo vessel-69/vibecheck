@@ -6,17 +6,19 @@ check. It is meant for apps built with AI coding tools.
 
 ## Status
 
-This version has the CLI scanner pipeline:
+Local CLI mode is what runs today:
 
 - shallow clone or local directory copy into a temporary work area
 - Gitleaks, Semgrep, and OSV-Scanner run inside the `vibecheck-scanner` Docker image
 - secret redaction across findings and scanner errors
+- optional AI-written explanations from an OpenAI-compatible LLM API, with
+  prompt-injection defense and a raw scanner fallback
 - markdown and JSON reports with scan status, checked/not-checked lists, and disclaimers
 
-Not in this version yet: AI-written explanations for findings, `AGENTS.md`
-local-agent setup, the FastAPI web app, SQLite job queue, and background worker.
-The `--no-llm` flag is accepted for forward compatibility; the LLM pass is not
-wired in yet, so the report shows scanner output only.
+Hosted web mode is planned, not built yet: the FastAPI app, SQLite job queue,
+background worker, public report URLs, per-IP and global scan limits, and
+report retention. The settings for it exist in `Config`, but they do nothing in
+the local CLI today.
 
 ## Requirements
 
@@ -54,7 +56,7 @@ Options:
 | Flag | Default | Meaning |
 | --- | --- | --- |
 | `--format` | `md` | Output format: `md` or `json` |
-| `--no-llm` | off | Skip the AI reviewer; accepted now, effect starts when the LLM pass lands |
+| `--no-llm` | off | Skip the built-in AI reviewer; no findings are sent to `LLM_BASE_URL` and the report shows scanner output only |
 
 Exit codes: `0` for complete or partial scans, `1` for a failed scan or a target
 error. Target errors go to stderr.
@@ -63,9 +65,34 @@ A partial scan includes the warning `This scan did not finish — do not treat i
 as a pass.` Every report ends with `No findings does not mean the app is
 secure.`
 
+Without `LLM_API_KEY`, or with `--no-llm`, the built-in reviewer does not run:
+`llm_enabled` is `false`, no LLM request is made, and findings show the raw
+scanner output plus a generic `fix_prompt`.
+
 JSON output includes `status`, `generated_at`, `findings`, `dismissed`,
 `checked`, `not_checked`, `warnings`, `disclaimer`, `llm_enabled`, and
 `llm_provider`.
+
+## Free explanations
+
+Two free routes to get plain-language explanations:
+
+1. **OpenCode free models:** run `uv run vibecheck scan <target> --no-llm --format json` inside OpenCode and let one of its free models explain the report, following `AGENTS.md`. VibeCheck makes no LLM call in this route; the agent reads the scan output and repository.
+2. **Your own free API key:** set `LLM_API_KEY` to a free key from an OpenAI-compatible provider such as OpenRouter, and omit `--no-llm`. Defaults are `LLM_BASE_URL=https://openrouter.ai/api/v1` and `LLM_MODEL=openrouter/free`; override either for another provider. Free tiers may train on what you send, so check the provider's terms.
+
+## Privacy and data sent
+
+With `--no-llm`, VibeCheck makes no LLM request. Scanner containers run with
+`--network=none`. VibeCheck itself uses the network only to clone a GitHub URL
+you pass and to fetch scanner downloads during `docker build`.
+
+Without `--no-llm`, if `LLM_API_KEY` is set, VibeCheck sends up to
+`MAX_EXPLAINED_FINDINGS` findings to the OpenAI-compatible API at
+`LLM_BASE_URL` using `LLM_MODEL`. That includes code snippets from the scanned
+files. Gitleaks secrets are masked as `[REDACTED:<rule_id>]` before anything is
+sent to the LLM. The request goes directly from your machine to that provider.
+
+VibeCheck sends nothing, but your agent sends what it reads to its model, and some free models train on it.
 
 ## What it checks
 
@@ -98,23 +125,41 @@ probe live websites, and a clean report is not proof that an app is secure.
    -v <workdir>:/src:ro -v <out_dir>:/out vibecheck-scanner <job>`.
 4. Secret values reported by Gitleaks are masked as `[REDACTED:<rule_id>]` in
    all findings and scanner error text before a report is built.
-5. Temp work and output directories are removed in `finally`, on success and on
+5. If the built-in reviewer is enabled, findings are sorted with Gitleaks
+   first, then by severity, and up to `MAX_EXPLAINED_FINDINGS` are sent for
+   JSON explanations. Failed, malformed, or stray responses leave findings as
+   raw scanner results; the report labels them as unexplained.
+6. Temp work and output directories are removed in `finally`, on success and on
    error. Local directories are never changed or deleted.
 
 ## Configuration
 
 Environment variables read by `vibecheck.config.load_config`:
 
-| Variable | Default | Purpose |
-| --- | --- | --- |
-| `DATA_DIR` | `~/.local/share/vibecheck` | Temp work and output directories |
-| `SCANNER_IMAGE` | `vibecheck-scanner` | Docker image name |
-| `MAX_REPO_MB` | `100` | Maximum size of a cloned or copied repo |
-| `CLONE_TIMEOUT_S` | `60` | Clone timeout |
-| `SCAN_TIMEOUT_S` | `120` | Per-scanner container timeout |
-| `OSV_STALE_DAYS` | `14` | OSV offline database age that marks the scan partial |
+| Variable | Default | Used by | Purpose |
+| --- | --- | --- | --- |
+| `DATA_DIR` | `~/.local/share/vibecheck` | CLI, planned web | Temp work/output directory; the DB path is `DATA_DIR/vibecheck.db` |
+| `SCANNER_IMAGE` | `vibecheck-scanner` | CLI | Docker image name |
+| `MAX_REPO_MB` | `100` | CLI | Maximum size of a cloned or copied repo |
+| `MAX_EXPLAINED_FINDINGS` | `10` | CLI | Maximum findings sent to the built-in LLM reviewer |
+| `MAX_LLM_REQUESTS_PER_DAY` | `50` | Planned web | Daily cap on LLM requests |
+| `MAX_SCANS_PER_IP_PER_DAY` | `5` | Planned web | Daily scan cap per hashed IP |
+| `MAX_SCANS_PER_DAY_GLOBAL` | `30` | Planned web | Daily scan cap for the service |
+| `IP_HASH_SALT` | unset | Planned web | Salt for hashing client IPs |
+| `TRUST_CF_HEADER` | `false` | Planned web | Trust the Cloudflare client IP header |
+| `LLM_BASE_URL` | `https://openrouter.ai/api/v1` | CLI | OpenAI-compatible API base URL |
+| `LLM_API_KEY` | unset | CLI | API key that enables the built-in LLM reviewer |
+| `LLM_MODEL` | `openrouter/free` | CLI | Model name sent in LLM requests |
+| `LLM_MAX_OUTPUT_TOKENS` | `4000` | CLI | Maximum output tokens per LLM request |
+| `SCAN_TIMEOUT_S` | `120` | CLI | Per-scanner container timeout |
+| `CLONE_TIMEOUT_S` | `60` | CLI | Clone timeout |
+| `REPORT_RETENTION_DAYS` | `7` | Planned web | How long hosted reports are retained |
+| `OSV_STALE_DAYS` | `14` | CLI | OSV offline database age that marks the scan partial |
 
-Other fields in `Config` are placeholders for planned web and LLM work.
+`DB_PATH` is not an environment variable. `Config.db_path` is derived as
+`DATA_DIR/vibecheck.db` for the planned web mode. `TRUST_CF_HEADER` treats `1`,
+`true`, `yes`, and `on` as true (case-insensitive). "Planned web" variables are
+already in `Config` but are not used by the CLI today.
 
 ## Development
 
@@ -145,6 +190,7 @@ Main modules:
 - `vibecheck/sandbox.py`: Docker run arguments, timeout handling, ownership setup
 - `vibecheck/scanners/`: per-tool JSON parsers and runner adapters
 - `vibecheck/redact.py`: secret masking
+- `vibecheck/llm.py`: OpenAI-compatible LLM client, explanation schema, injection defense
 - `vibecheck/report.py`: report model and markdown renderer
 - `vibecheck/cli.py`: command-line entry point
 - `docker/scanner/`: scanner image and bundled rules
