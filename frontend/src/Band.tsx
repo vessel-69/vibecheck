@@ -199,9 +199,9 @@ export function SiteFooter() {
             <a
               className="inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold tracking-[-0.01em] text-ink no-underline"
               href="#hero"
-              aria-label="vessel-69 back to top"
+              aria-label="VibeCheck back to top"
             >
-              vessel-69
+              VibeCheck
             </a>
             <p className="mt-3 mb-0 max-w-[28ch] text-sm leading-[1.6] text-ink-muted">
               Static security scans for JavaScript and TypeScript apps.
@@ -243,7 +243,7 @@ export function SiteFooter() {
               Disclaimer
             </p>
             <p className="mt-2 mb-0 max-w-[52ch] text-[13px] leading-[1.6] text-ink-muted">
-              No findings does not mean the app is secure. vessel-69 is a
+              No findings does not mean the app is secure. VibeCheck is a
               static scanner, not a penetration test.
             </p>
           </div>
@@ -276,8 +276,8 @@ export function SiteFooter() {
       </div>
 
       <div className="footer-wordmark" aria-hidden="true">
-        <span className="footer-wordmark-base">vessel-69</span>
-        <span className="footer-wordmark-dots">vessel-69</span>
+        <span className="footer-wordmark-base">vibecheck</span>
+        <span className="footer-wordmark-dots">vibecheck</span>
       </div>
     </footer>
   );

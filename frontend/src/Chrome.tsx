@@ -29,9 +29,9 @@ export function Header({ mode }: { mode: "home" | "report" }) {
         <Link
           className="mr-2.5 inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold tracking-[-0.01em] text-ink no-underline max-[760px]:mr-0"
           to="/"
-          aria-label="vessel-69 home"
+          aria-label="VibeCheck home"
         >
-          vessel-69
+          VibeCheck
         </Link>
 
         {mode === "home" ? (

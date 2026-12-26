@@ -287,7 +287,7 @@ function PinnedChecks() {
       aria-labelledby="checks-heading"
     >
       <h2 id="checks-heading" className="sr-only">
-        What vessel-69 checks
+        What VibeCheck checks
       </h2>
       <div className="checks-stick">
         <div className="checks-track">

@@ -54,7 +54,7 @@ export default function ScanForm() {
           </h2>
           <p className="m-0 max-w-[46ch] text-[15px] leading-[1.7] text-ink-muted">
             Hosted scanning is not connected on this deployment. Install
-            vessel-69 with pip, pipx, or npm, then point it at a public GitHub
+            VibeCheck with pip, pipx, or npm, then point it at a public GitHub
             repo or a local directory.
           </p>
           <ul className="mt-7 grid list-none gap-3 p-0">

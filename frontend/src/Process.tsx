@@ -18,7 +18,7 @@ const STAGES: Stage[] = [
     badge: "01",
     label: "Stage / Fetch",
     title: ["Clone the repo,", "then delete it."],
-    body: "vessel-69 clones the public repo at depth 1 into a temporary directory, checks its size against the limit, and deletes it when the scan finishes.",
+    body: "VibeCheck clones the public repo at depth 1 into a temporary directory, checks its size against the limit, and deletes it when the scan finishes.",
     items: ["Depth-1 clone", "100 MB default cap", "Deleted after scan"],
     kind: "fetch",
     caption: ["Workspace", "Temporary copy"],
