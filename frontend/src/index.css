@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: #0f172a;
+  --color-canvas-deep: #0b1220;
+  --color-panel: #1b2336;
+  --color-panel-soft: #151e31;
+  --color-ink: #f8fafc;
+  --color-ink-soft: #cbd5e1;
+  --color-ink-muted: #94a3b8;
+  --color-ink-faint: #8291a7;
+  --color-edge: rgba(148, 163, 184, 0.18);
+  --color-edge-strong: #334155;
+  --color-run: #22c55e;
+  --color-run-bright: #4ade80;
+  --color-run-ink: #052e16;
+  --color-danger: #f87171;
+  --color-warn: #fbbf24;
+  --color-input: #0c1424;
+  --color-code: #0b1322;
+
+  --shadow-panel: 0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 32px 80px -40px rgba(0, 0, 0, 0.9);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: linear-gradient(180deg, #0f172a 0%, #0b1220 100%);
+    background-attachment: fixed;
+    color: #f8fafc;
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  button,
+  input {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-run-bright);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  #main {
+    scroll-margin-top: 88px;
+  }
+
+  ::selection {
+    background: rgba(34, 197, 94, 0.28);
+  }
+}
+
+.shell {
+  width: min(100% - 40px, 1120px);
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -100px;
+  z-index: 100;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #22c55e;
+  color: #052e16;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+@media (max-width: 560px) {
+  .shell {
+    width: min(100% - 32px, 1120px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

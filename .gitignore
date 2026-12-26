@@ -1,5 +1,7 @@
-# Python
+# Python / frontend dependencies and caches
 .venv/
+node_modules/
+*.tsbuildinfo
 __pycache__/
 *.pyc
 *.pyo
