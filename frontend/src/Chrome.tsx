@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { Check } from "./Icons";
+import { Check, X } from "./Icons";
 
 export function BrandMark({
   width = 17,
@@ -30,14 +30,27 @@ export function BrandMark({
 }
 
 export function Header({ mode }: { mode: "home" | "report" }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
+
+  const closeMenu = () => setMenuOpen(false);
+
   return (
-    <header className="absolute inset-x-0 top-0 z-50">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-edge/70 bg-canvas/85 backdrop-blur-md">
       <nav
         aria-label="Primary"
         className={
           mode === "home"
-            ? "mx-auto flex max-w-[1440px] items-center justify-center gap-[clamp(18px,2.6vw,40px)] px-4 pt-5 text-[13.5px] max-[760px]:justify-between max-[760px]:px-[18px] max-[760px]:pt-3"
-            : "shell flex items-center justify-between pt-6 text-[13.5px]"
+            ? "mx-auto flex max-w-[1440px] items-center justify-center gap-[clamp(18px,2.6vw,40px)] px-4 pt-2 text-[13.5px] max-[760px]:justify-between max-[760px]:px-[18px]"
+            : "shell flex items-center justify-between pt-2 text-[13.5px]"
         }
       >
         <Link
@@ -65,7 +78,7 @@ export function Header({ mode }: { mode: "home" | "report" }) {
             </a>
             <a
               className="hidden min-h-11 items-center text-[#3a3a3a] no-underline transition-colors hover:text-black min-[761px]:inline-flex"
-              href="#privacy"
+              href="#scan-disclosure"
             >
               Privacy
             </a>
@@ -77,22 +90,86 @@ export function Header({ mode }: { mode: "home" | "report" }) {
             >
               GitHub
             </a>
-            <a
-              className="inline-flex min-h-11 items-center justify-center rounded-full bg-ink px-[21px] py-[10px] font-medium text-white no-underline transition-transform duration-200 hover:-translate-y-px"
-              href="#scan"
-            >
-              Run a scan
-            </a>
+            <div className="flex items-center gap-2 min-[761px]:contents">
+              <button
+                type="button"
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-edge text-ink-soft transition-colors hover:text-ink min-[761px]:hidden"
+                aria-label={menuOpen ? "Close menu" : "Open menu"}
+                aria-expanded={menuOpen}
+                aria-controls="mobile-menu"
+                onClick={() => setMenuOpen((open) => !open)}
+              >
+                {menuOpen ? (
+                  <X width={18} height={18} />
+                ) : (
+                  <svg
+                    viewBox="0 0 24 24"
+                    width={18}
+                    height={18}
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={1.8}
+                    strokeLinecap="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 7h16M4 12h16M4 17h16" />
+                  </svg>
+                )}
+              </button>
+              <a
+                className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-ink px-[21px] py-[10px] font-medium text-white no-underline transition-transform duration-200 hover:-translate-y-px"
+                href="#scan"
+                onClick={closeMenu}
+              >
+                Run a scan
+              </a>
+            </div>
           </>
         ) : (
           <Link
-            className="inline-flex min-h-11 items-center justify-center rounded-full bg-ink px-[21px] py-[10px] font-medium text-white no-underline transition-transform duration-200 hover:-translate-y-px"
+            className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-ink px-[21px] py-[10px] font-medium text-white no-underline transition-transform duration-200 hover:-translate-y-px"
             to="/"
           >
             New scan
           </Link>
         )}
       </nav>
+
+      {mode === "home" && menuOpen && (
+        <div
+          id="mobile-menu"
+          className="mx-4 mt-1 rounded-[18px] border border-edge bg-canvas p-2 text-sm shadow-[0_18px_50px_-24px_rgba(0,0,0,0.9)] min-[761px]:hidden"
+        >
+          <ul className="m-0 grid list-none gap-0.5 p-0">
+            {[
+              ["Checks", "#checks"],
+              ["Process", "#process"],
+              ["Privacy", "#scan-disclosure"],
+            ].map(([label, href]) => (
+              <li key={label}>
+                <a
+                  className="flex min-h-11 items-center rounded-xl px-3 text-ink-soft no-underline transition-colors hover:bg-canvas-deep hover:text-ink"
+                  href={href}
+                  onClick={closeMenu}
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
+            <li>
+              <a
+                className="flex min-h-11 items-center rounded-xl px-3 text-ink-soft no-underline transition-colors hover:bg-canvas-deep hover:text-ink"
+                href="https://github.com/vessel-69/vibecheck"
+                target="_blank"
+                rel="noreferrer noopener"
+                onClick={closeMenu}
+              >
+                GitHub
+              </a>
+            </li>
+          </ul>
+        </div>
+      )}
     </header>
   );
 }

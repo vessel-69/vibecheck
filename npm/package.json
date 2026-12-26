@@ -1,0 +1,33 @@
+{
+  "name": "vibecheck-api",
+  "version": "0.1.0",
+  "description": "CLI wrapper for VibeCheck: static security scans for JavaScript and TypeScript repositories",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "vibecheck-api": "bin/vibecheck-api.js",
+    "vibecheck": "bin/vibecheck-api.js"
+  },
+  "files": ["bin"],
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vessel-69/vibecheck.git",
+    "directory": "npm"
+  },
+  "homepage": "https://github.com/vessel-69/vibecheck#readme",
+  "bugs": {
+    "url": "https://github.com/vessel-69/vibecheck/issues"
+  },
+  "keywords": [
+    "security",
+    "scanner",
+    "javascript",
+    "typescript",
+    "gitleaks",
+    "semgrep",
+    "osv"
+  ]
+}

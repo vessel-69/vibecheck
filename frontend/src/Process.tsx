@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState } from "react";
+import { useMediaQuery } from "./useReducedMotion";
 
 type StageKind = "fetch" | "scan" | "explain" | "report";
 
@@ -225,7 +226,7 @@ function StaticProcess() {
   return (
     <section
       id="process"
-      className="scroll-mt-24 border-t border-edge bg-canvas py-[clamp(76px,10vw,128px)]"
+      className="border-t border-edge bg-canvas py-[clamp(76px,10vw,128px)]"
       aria-labelledby="process-title"
     >
       <div className="shell">
@@ -254,7 +255,7 @@ function StaticProcess() {
           {STAGES.map((stage) => (
             <article
               key={stage.badge}
-              className="rounded-[18px] border border-edge bg-panel/45 p-6"
+              className="static-process-card rounded-[18px] border border-edge bg-panel/45 p-6"
             >
               <StageCopy stage={stage} />
               <div className="static-stage-visual mt-6">
@@ -305,7 +306,7 @@ function PinnedProcess() {
   return (
     <section
       id="process"
-      className="process scroll-mt-24 border-t border-edge bg-canvas"
+      className="process border-t border-edge bg-canvas"
       aria-labelledby="process-title"
     >
       <div className="shell">
@@ -379,6 +380,7 @@ function PinnedProcess() {
 }
 
 export default function Process({ reduced }: { reduced: boolean }) {
-  if (reduced) return <StaticProcess />;
+  const narrow = useMediaQuery("(max-width: 820px)");
+  if (reduced || narrow) return <StaticProcess />;
   return <PinnedProcess />;
 }

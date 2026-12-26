@@ -74,10 +74,37 @@ async function readError(response: Response): Promise<string> {
   } catch {
     /* non-JSON error body */
   }
+  if (response.status === 404 || response.status === 405) {
+    return "Hosted scanning isn't connected on this deployment yet. Run VibeCheck locally from the README.";
+  }
   if (response.status === 429) {
     return "Daily scan limit reached. Try again tomorrow.";
   }
-  return "The scan could not be started. Try again.";
+  if (response.status >= 500) {
+    return "The scan service failed before starting. Try again later or run VibeCheck locally.";
+  }
+  return "The scan could not be started. Check the repository URL and try again.";
+}
+
+export async function scanServiceAvailable(): Promise<boolean> {
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), 3000);
+  try {
+    const response = await fetch("/healthz", {
+      headers: { Accept: "application/json" },
+      cache: "no-store",
+      signal: controller.signal,
+    });
+    if (!response.ok) return false;
+    const type = response.headers.get("content-type") ?? "";
+    if (!type.includes("application/json")) return false;
+    const data = (await response.json()) as { ok?: unknown };
+    return data.ok === true;
+  } catch {
+    return false;
+  } finally {
+    window.clearTimeout(timer);
+  }
 }
 
 export async function submitScan(repoUrl: string): Promise<SubmitResponse> {
@@ -89,7 +116,15 @@ export async function submitScan(repoUrl: string): Promise<SubmitResponse> {
   if (!response.ok) {
     throw new ApiError(await readError(response), response.status);
   }
-  const data = (await response.json()) as SubmitResponse;
+  let data: SubmitResponse;
+  try {
+    data = (await response.json()) as SubmitResponse;
+  } catch {
+    throw new ApiError(
+      "Hosted scanning isn't connected on this deployment yet. Run VibeCheck locally from the README.",
+      response.status
+    );
+  }
   if (!data.status_url || !data.report_url) {
     throw new ApiError("The scan service returned an unexpected response.", 500);
   }

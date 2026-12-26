@@ -1,9 +1,11 @@
 [project]
-name = "vibecheck"
+name = "vibecheck-api"
 version = "0.1.0"
 description = "Plain-language security scanner for AI-built JS/TS apps"
 requires-python = ">=3.11"
 license = "MIT"
+readme = "README.md"
+authors = [{ name = "vessel-69" }]
 dependencies = [
     "fastapi",
     "uvicorn",
@@ -16,8 +18,14 @@ dev = [
     "pytest",
 ]
 
+[project.urls]
+Homepage = "https://github.com/vessel-69/vibecheck#readme"
+Repository = "https://github.com/vessel-69/vibecheck"
+Issues = "https://github.com/vessel-69/vibecheck/issues"
+
 [project.scripts]
 vibecheck = "vibecheck.cli:main"
+vibecheck-api = "vibecheck.cli:main"
 
 [build-system]
 requires = ["uv_build>=0.14,<0.15"]
@@ -25,6 +33,7 @@ build-backend = "uv_build"
 
 [tool.uv.build-backend]
 module-root = ""
+module-name = "vibecheck"
 
 [tool.pytest.ini_options]
 markers = [

@@ -142,7 +142,7 @@ function CheckBody({
       <p className="check-tool m-0">{check.tool}</p>
       <p className="check-body m-0">{check.body}</p>
       <a className="check-link" href="#scan" tabIndex={tabIndex}>
-        Start a scan
+        Run a scan
         <ArrowRight width={13} height={13} />
       </a>
     </>
@@ -153,7 +153,7 @@ function StaticChecks() {
   return (
     <section
       id="checks"
-      className="scroll-mt-24 border-t border-edge bg-canvas-deep py-[clamp(76px,10vw,128px)]"
+      className="border-t border-edge bg-canvas-deep py-[clamp(76px,10vw,128px)]"
       aria-labelledby="checks-static-title"
     >
       <div className="shell">
@@ -174,7 +174,7 @@ function StaticChecks() {
               className="static-check flex flex-col rounded-[18px] border border-edge bg-panel p-6"
             >
               <CheckBody check={check} />
-              <div className="relative mt-6 h-[240px] overflow-hidden rounded-[14px]">
+              <div className="static-check-visual relative mt-6 overflow-hidden rounded-[14px]">
                 <CheckVisual kind={check.id} />
               </div>
             </article>
@@ -203,7 +203,7 @@ function PinnedChecks() {
       const w = window.innerWidth;
       const small = w <= 820;
       const pitch = small ? w : w * 0.8;
-      const travel = pitch * (count - 1) * (small ? 1.06 : 1);
+      const travel = pitch * (count - 1);
       return { w, small, pitch, travel };
     };
 
@@ -283,10 +283,12 @@ function PinnedChecks() {
     <section
       id="checks"
       ref={sectionRef}
-      className="checks scroll-mt-24"
-      aria-label="What VibeCheck checks"
+      className="checks"
+      aria-labelledby="checks-heading"
     >
-      <h2 className="sr-only">What VibeCheck checks</h2>
+      <h2 id="checks-heading" className="sr-only">
+        What VibeCheck checks
+      </h2>
       <div className="checks-stick">
         <div className="checks-track">
           {CHECKS.map((check, i) => (

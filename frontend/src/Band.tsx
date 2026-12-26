@@ -1,7 +1,6 @@
 import { useEffect, useRef } from "react";
 import { BrandMark } from "./Chrome";
 import { ArrowUpRight } from "./Icons";
-import { getRuntimeConfig, llmDisclosure } from "./lib";
 
 function hash(a: number, b: number): number {
   const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453;
@@ -87,7 +86,7 @@ export function Band({ reduced }: { reduced: boolean }) {
     <section
       id="band"
       ref={sectionRef}
-      className="band scroll-mt-24"
+      className="band"
       aria-labelledby="band-title"
     >
       <canvas ref={canvasRef} className="band-bg" aria-hidden="true" />
@@ -149,7 +148,7 @@ const FOOTER_GROUPS = [
     links: [
       { label: "What it checks", href: "#checks", external: false },
       { label: "How it works", href: "#process", external: false },
-      { label: "Start a scan", href: "#scan", external: false },
+      { label: "Run a scan", href: "#scan", external: false },
     ],
   },
   {
@@ -163,16 +162,6 @@ const FOOTER_GROUPS = [
       {
         label: "Agent guide",
         href: "https://github.com/vessel-69/vibecheck/blob/main/AGENTS.md",
-        external: true,
-      },
-      {
-        label: "Security policy",
-        href: "https://github.com/vessel-69/vibecheck/blob/main/SECURITY.md",
-        external: true,
-      },
-      {
-        label: "MIT license",
-        href: "https://github.com/vessel-69/vibecheck/blob/main/LICENSE",
         external: true,
       },
     ],
@@ -200,7 +189,6 @@ const FOOTER_GROUPS = [
 ];
 
 export function SiteFooter() {
-  const config = getRuntimeConfig();
   return (
     <footer
       id="footer"
@@ -269,22 +257,14 @@ export function SiteFooter() {
           </nav>
         </div>
 
-        <div className="mt-[clamp(40px,5vw,64px)] grid gap-6 border-t border-edge pt-7 md:grid-cols-2 md:gap-12">
-          <div id="disclaimer" className="scroll-mt-24">
+        <div className="mt-[clamp(40px,5vw,64px)] border-t border-edge pt-7">
+          <div id="disclaimer">
             <p className="m-0 text-[12px] font-medium uppercase tracking-[0.14em] text-ink-faint">
               Disclaimer
             </p>
-            <p className="mt-2 mb-0 max-w-[50ch] text-[13px] leading-[1.6] text-ink-muted">
+            <p className="mt-2 mb-0 max-w-[52ch] text-[13px] leading-[1.6] text-ink-muted">
               No findings does not mean the app is secure. VibeCheck is a
               static scanner, not a penetration test.
-            </p>
-          </div>
-          <div id="privacy" className="scroll-mt-24">
-            <p className="m-0 text-[12px] font-medium uppercase tracking-[0.14em] text-ink-faint">
-              Privacy
-            </p>
-            <p className="mt-2 mb-0 max-w-[52ch] text-[13px] leading-[1.6] text-ink-muted">
-              {llmDisclosure(config)}
             </p>
           </div>
         </div>
@@ -292,15 +272,9 @@ export function SiteFooter() {
         <div className="mt-4 flex flex-wrap gap-x-6 text-[13px] text-ink-muted">
           <a
             className="inline-flex min-h-11 items-center no-underline transition-colors hover:text-ink"
-            href="#privacy"
+            href="#scan-disclosure"
           >
             Privacy
-          </a>
-          <a
-            className="inline-flex min-h-11 items-center no-underline transition-colors hover:text-ink"
-            href="#disclaimer"
-          >
-            Disclaimer
           </a>
           <a
             className="inline-flex min-h-11 items-center no-underline transition-colors hover:text-ink"
@@ -308,7 +282,7 @@ export function SiteFooter() {
             target="_blank"
             rel="noreferrer noopener"
           >
-            Security
+            Security policy
           </a>
           <a
             className="inline-flex min-h-11 items-center no-underline transition-colors hover:text-ink"
@@ -316,7 +290,7 @@ export function SiteFooter() {
             target="_blank"
             rel="noreferrer noopener"
           >
-            License
+            MIT license
           </a>
         </div>
       </div>

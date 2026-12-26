@@ -9,7 +9,7 @@ export default function Proof() {
   return (
     <section
       id="proof"
-      className="relative scroll-mt-24 border-t border-edge bg-canvas-deep py-[clamp(88px,12vw,154px)]"
+      className="relative border-t border-edge bg-canvas-deep py-[clamp(88px,12vw,154px)]"
       aria-labelledby="proof-title"
     >
       <div className="shell">
@@ -35,11 +35,10 @@ export default function Proof() {
             data-reveal
             className="rv m-0 max-w-[48ch] text-[15px] leading-[1.72] text-ink-muted md:justify-self-end"
           >
-            Gitleaks, Semgrep and OSV-Scanner run inside a locked-down
-            container: no network, a read-only source mount, and all
-            capabilities dropped. The temporary copy is deleted when the scan
-            ends, and failures stay visible instead of turning into a clean
-            result.
+            Scans run with a 1 GB memory cap, one CPU, 128 process slots, and a
+            100 MB default repository cap. Every limit is configurable, and a
+            skipped check or scanner failure stays visible in the report instead
+            of turning into a clean result.
           </p>
         </div>
 

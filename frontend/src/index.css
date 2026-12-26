@@ -35,7 +35,7 @@
   html {
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
-    scroll-padding-top: 84px;
+    scroll-padding-top: 72px;
     overflow-x: clip;
   }
 
@@ -70,10 +70,6 @@
     outline: 2px solid #111111;
     outline-offset: 3px;
     border-radius: 4px;
-  }
-
-  #main {
-    scroll-margin-top: 88px;
   }
 
   ::selection {
@@ -530,6 +526,15 @@
 .static-check .check-link {
   margin-top: 14px;
 }
+.static-check-visual .cv {
+  position: relative;
+  inset: auto;
+  height: auto;
+  min-height: 300px;
+}
+.static-process-card .mask-line > span {
+  transform: none;
+}
 
 /* Process */
 .process {
@@ -925,7 +930,7 @@
 }
 .static-stage-visual {
   position: relative;
-  height: 320px;
+  height: 360px;
   overflow: hidden;
   border: 1px solid rgba(17, 17, 17, 0.12);
   border-radius: 14px;

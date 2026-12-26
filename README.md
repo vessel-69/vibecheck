@@ -20,9 +20,23 @@ background worker, public report URLs, per-IP and global scan limits, and
 report retention. The settings for it exist in `Config`, but they do nothing in
 the local CLI today.
 
+## Install
+
+Install the CLI from PyPI:
+
+```sh
+pip install vibecheck-api
+```
+
+`pipx install vibecheck-api` and `uv tool install vibecheck-api` also work. The
+package provides `vibecheck` and `vibecheck-api` commands. Scanning still needs
+Docker and the `vibecheck-scanner` image built once from `docker/scanner` (see
+[Setup](#setup)).
+
 ## Requirements
 
-- Python 3.11 or newer and [uv](https://docs.astral.sh/uv/)
+- Python 3.11 or newer
+- [uv](https://docs.astral.sh/uv/), needed for the source checkout commands and the npm wrapper
 - Docker with a running daemon
 - Network access for the first image build (downloads scanner binaries and the OSV database)
 
