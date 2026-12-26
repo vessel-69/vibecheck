@@ -36,16 +36,18 @@ def _parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
     cfg = load_config()
+    use_llm = not args.no_llm
     try:
-        result = run_scan(args.target, cfg=cfg, use_llm=not args.no_llm)
+        result = run_scan(args.target, cfg=cfg, use_llm=use_llm)
     except FetchError as exc:
         print(str(exc), file=sys.stderr)
         return 1
 
+    llm_enabled = use_llm and cfg.llm_enabled
     report = build_report(
         result,
-        llm_enabled=False,
-        llm_provider=None,
+        llm_enabled=llm_enabled,
+        llm_provider=cfg.llm_model if llm_enabled else None,
         generated_at=datetime.now(timezone.utc),
     )
     if args.format == "json":
