@@ -197,6 +197,19 @@ def test_false_positive_is_only_in_dismissed():
     assert "Constant input, not user data." in dismissed
 
 
+def test_false_positive_without_reason_is_not_dismissed():
+    fp = _semgrep(
+        rule_id="fp-rule",
+        explanation=_expl(verdict="false_positive", reason="   "),
+    )
+    scan = _scan(_ok("gitleaks"), _ok("semgrep", [fp]), _ok("osv"))
+
+    report = _report(scan, llm_enabled=True)
+
+    assert [f["rule_id"] for f in report["findings"]] == ["fp-rule"]
+    assert report["dismissed"] == []
+
+
 def test_gitleaks_finding_is_never_dismissed():
     scan = _scan(
         _ok(

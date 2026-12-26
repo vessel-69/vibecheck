@@ -1,4 +1,6 @@
+import json
 import os
+import re
 import shutil
 import stat
 import tempfile
@@ -33,24 +35,35 @@ def _explain_sort_key(finding: Finding) -> tuple[int, int]:
     return (1, _SEVERITY_PRIORITY.get(severity, 4))
 
 
+def _untrusted(value: object) -> str:
+    return (
+        json.dumps(str(value), ensure_ascii=False)
+        .replace("<", "\\u003c")
+        .replace(">", "\\u003e")
+    )
+
+
+def _untrusted_code(snippet: str) -> str:
+    return re.sub(r"</\s*code\s*>", "&lt;/code&gt;", snippet, flags=re.IGNORECASE)
+
+
 def _finding_block(finding_id: int, finding: Finding) -> str:
     lines = [
         f"Finding id: {finding_id}",
-        f"Scanner: {finding.scanner}",
-        f"Rule: {finding.rule_id}",
-        f"Severity: {finding.severity}",
+        f"Scanner: {_untrusted(finding.scanner)}",
+        f"Rule: {_untrusted(finding.rule_id)}",
+        f"Severity: {_untrusted(finding.severity)}",
     ]
     if finding.file:
-        lines.append(f"File: {finding.file}")
+        lines.append(f"File: {_untrusted(finding.file)}")
     if finding.line is not None:
         lines.append(f"Line: {finding.line}")
     if finding.package:
-        lines.append(f"Package: {finding.package}")
+        lines.append(f"Package: {_untrusted(finding.package)}")
     if finding.version:
-        lines.append(f"Version: {finding.version}")
-    lines.append(f"Message: {finding.message}")
-    snippet = finding.snippet.replace("</code>", "&lt;/code&gt;")
-    lines.extend(["Code:", "<code>", snippet, "</code>"])
+        lines.append(f"Version: {_untrusted(finding.version)}")
+    lines.append(f"Message: {_untrusted(finding.message)}")
+    lines.extend(["Code:", "<code>", _untrusted_code(finding.snippet), "</code>"])
     return "\n".join(lines)
 
 

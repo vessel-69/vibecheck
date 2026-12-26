@@ -146,10 +146,13 @@ def build_report(
     dismissed: list[dict] = []
     for finding in scan.findings:
         explanation = finding.explanation if llm_enabled else None
+        reason = _field(explanation, "reason") if explanation is not None else None
         is_false_positive = (
             explanation is not None
             and _field(explanation, "verdict") == "false_positive"
             and finding.scanner != "gitleaks"
+            and isinstance(reason, str)
+            and bool(reason.strip())
         )
         item = _finding_dict(finding, llm_enabled=llm_enabled)
         if is_false_positive:
