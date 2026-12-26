@@ -1,0 +1,8 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Fixture suppression file: must be deleted from the scan copy"
+paths = [
+  '''.*''',
+]
