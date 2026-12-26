@@ -3,6 +3,7 @@ name = "vibecheck"
 version = "0.1.0"
 description = "Plain-language security scanner for AI-built JS/TS apps"
 requires-python = ">=3.11"
+license = "MIT"
 dependencies = [
     "fastapi",
     "uvicorn",

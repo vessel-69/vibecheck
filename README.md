@@ -148,3 +148,7 @@ Main modules:
 - `vibecheck/report.py`: report model and markdown renderer
 - `vibecheck/cli.py`: command-line entry point
 - `docker/scanner/`: scanner image and bundled rules
+
+## License
+
+MIT. See `LICENSE`.
