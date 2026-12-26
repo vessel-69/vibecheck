@@ -120,7 +120,7 @@ export default function ScanForm() {
 
           <a
             className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm text-ink-soft no-underline underline-offset-4 hover:text-ink hover:underline"
-            href="https://github.com/vessel-69/vibecheck#readme"
+            href="https://github.com/vessel-69/vibecheck/blob/main/SETUP.md"
             target="_blank"
             rel="noreferrer noopener"
           >
