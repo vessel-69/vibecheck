@@ -1,44 +1,92 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, ArrowUpRight, Check, Copy, ShieldCheck } from "./Icons";
+import { Check } from "./Icons";
+
+function BrandMark() {
+  return (
+    <svg
+      viewBox="0 0 18 20"
+      width={17}
+      height={19}
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        fill="currentColor"
+        d="M9 1 1.5 4v6c0 4 3 7.5 7.5 9 4.5-1.5 7.5-5 7.5-9V4L9 1Z"
+      />
+      <path
+        fill="#f7f7f5"
+        d="m5.7 9.9 1.6 1.6 3.5-3.5 1.1 1.1-4.6 4.6-2.7-2.7z"
+      />
+    </svg>
+  );
+}
 
 export function Header({ mode }: { mode: "home" | "report" }) {
   return (
-    <header className="sticky top-0 z-10 border-b border-white/10 bg-canvas/80 backdrop-blur-md">
-      <div className="shell flex min-h-[70px] items-center justify-between gap-4 max-[560px]:min-h-[62px]">
+    <header className="absolute inset-x-0 top-0 z-50">
+      <nav
+        aria-label="Primary"
+        className={
+          mode === "home"
+            ? "mx-auto flex max-w-[1440px] items-center justify-center gap-[clamp(18px,2.6vw,40px)] px-4 pt-5 text-[13.5px] max-[760px]:justify-between max-[760px]:px-[18px] max-[760px]:pt-3"
+            : "shell flex items-center justify-between pt-6 text-[13.5px]"
+        }
+      >
         <Link
-          className="inline-flex min-h-11 items-center gap-2.5 text-ink no-underline hover:text-ink"
+          className="mr-2.5 inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold tracking-[-0.01em] text-ink no-underline max-[760px]:mr-0"
           to="/"
           aria-label="VibeCheck home"
         >
-          <span className="grid h-[30px] w-[30px] place-items-center rounded-[9px] border border-run/30 bg-run/10 text-run">
-            <ShieldCheck width={18} height={18} />
-          </span>
-          <span className="text-[17px] font-semibold tracking-[-0.02em]">
-            VibeCheck
-          </span>
+          <BrandMark />
+          VibeCheck
         </Link>
 
         {mode === "home" ? (
-          <a
-            className="inline-flex min-h-11 items-center gap-1.5 px-1 text-sm text-ink-muted no-underline transition-colors hover:text-ink"
-            href="https://github.com/vessel-69/vibecheck"
-            target="_blank"
-            rel="noreferrer noopener"
-          >
-            GitHub
-            <ArrowUpRight width={13} height={13} />
-          </a>
+          <>
+            <a
+              className="hidden min-h-11 items-center text-[#3a3a3a] no-underline transition-colors hover:text-black min-[761px]:inline-flex"
+              href="#checks"
+            >
+              Checks
+            </a>
+            <a
+              className="hidden min-h-11 items-center text-[#3a3a3a] no-underline transition-colors hover:text-black min-[761px]:inline-flex"
+              href="#process"
+            >
+              Process
+            </a>
+            <a
+              className="hidden min-h-11 items-center text-[#3a3a3a] no-underline transition-colors hover:text-black min-[761px]:inline-flex"
+              href="#privacy"
+            >
+              Privacy
+            </a>
+            <a
+              className="hidden min-h-11 items-center text-[#3a3a3a] no-underline transition-colors hover:text-black min-[761px]:inline-flex"
+              href="https://github.com/vessel-69/vibecheck"
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              GitHub
+            </a>
+            <a
+              className="inline-flex min-h-11 items-center justify-center rounded-full bg-ink px-[21px] py-[10px] font-medium text-white no-underline transition-transform duration-200 hover:-translate-y-px"
+              href="#scan"
+            >
+              Run a scan
+            </a>
+          </>
         ) : (
           <Link
-            className="inline-flex min-h-11 items-center gap-1.5 px-1 text-sm text-ink-muted no-underline transition-colors hover:text-ink"
+            className="inline-flex min-h-11 items-center justify-center rounded-full bg-ink px-[21px] py-[10px] font-medium text-white no-underline transition-transform duration-200 hover:-translate-y-px"
             to="/"
           >
             New scan
-            <ArrowRight width={15} height={15} />
           </Link>
         )}
-      </div>
+      </nav>
     </header>
   );
 }
@@ -96,14 +144,27 @@ export function CopyButton({
       aria-label={copied ? "Copied" : label}
       className={`inline-flex min-h-11 min-w-11 items-center gap-1.5 rounded-lg border bg-transparent px-3 text-xs font-medium transition-colors ${
         copied
-          ? "border-run/40 text-green-300"
+          ? "border-ink/30 text-ink"
           : "border-edge text-ink-soft hover:border-ink-muted hover:text-ink"
       }`}
     >
       {copied ? (
         <Check width={13} height={13} />
       ) : (
-        <Copy width={13} height={13} />
+        <svg
+          viewBox="0 0 24 24"
+          width={13}
+          height={13}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={1.8}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M8 8h12v12H8z" />
+          <path d="M16 8V4H4v12h4" />
+        </svg>
       )}
       <span>{copied ? "Copied" : "Copy"}</span>
       <span className="sr-only" role="status">
@@ -117,7 +178,7 @@ export function Spinner({ className = "" }: { className?: string }) {
   return (
     <span
       aria-hidden="true"
-      className={`inline-block shrink-0 animate-spin rounded-full border-2 border-white/15 border-t-run ${className}`}
+      className={`inline-block shrink-0 animate-spin rounded-full border-2 border-ink/15 border-t-ink ${className}`}
     />
   );
 }

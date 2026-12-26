@@ -128,6 +128,12 @@ export function getRuntimeConfig(): RuntimeConfig {
   };
 }
 
+export function llmDisclosure(config: RuntimeConfig): string {
+  return config.llm_enabled
+    ? `Code snippets are sent to an LLM provider (${config.llm_provider ?? "the configured provider"}). Free AI services may keep or train on them.`
+    : "No code leaves this server: AI explanations are off.";
+}
+
 export function formatDate(value: string): string {
   if (!value) return "";
   const date = new Date(value);

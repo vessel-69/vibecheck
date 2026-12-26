@@ -13,15 +13,15 @@ import {
 } from "./lib";
 
 const URGENCY_CLASS: Record<string, string> = {
-  high: "border-red-400/35 bg-red-500/10 text-[#fca5a5]",
-  medium: "border-amber-400/35 bg-amber-500/10 text-[#fcd34d]",
-  low: "border-slate-400/30 bg-slate-400/10 text-slate-300",
+  high: "border-red-200 bg-red-50 text-red-800",
+  medium: "border-amber-200 bg-amber-50 text-amber-800",
+  low: "border-neutral-200 bg-neutral-100 text-neutral-700",
 };
 
 function StatusBadge({ status }: { status: string }) {
   if (status === "complete") {
     return (
-      <span className="inline-flex min-h-9 items-center gap-2 rounded-full border border-run/35 bg-run/10 px-3 font-mono text-xs font-medium uppercase tracking-[0.07em] text-green-300">
+      <span className="inline-flex min-h-9 items-center gap-2 rounded-full border border-ink/20 bg-ink px-3 font-mono text-xs font-medium uppercase tracking-[0.07em] text-white">
         <Check width={14} height={14} />
         Scan complete
       </span>
@@ -29,14 +29,14 @@ function StatusBadge({ status }: { status: string }) {
   }
   if (status === "partial") {
     return (
-      <span className="inline-flex min-h-9 items-center gap-2 rounded-full border border-amber-400/35 bg-amber-500/10 px-3 font-mono text-xs font-medium uppercase tracking-[0.07em] text-[#fcd34d]">
+      <span className="inline-flex min-h-9 items-center gap-2 rounded-full border border-amber-200 bg-amber-50 px-3 font-mono text-xs font-medium uppercase tracking-[0.07em] text-amber-800">
         <AlertTriangle width={14} height={14} />
         Partly finished
       </span>
     );
   }
   return (
-    <span className="inline-flex min-h-9 items-center gap-2 rounded-full border border-red-400/35 bg-red-500/10 px-3 font-mono text-xs font-medium uppercase tracking-[0.07em] text-[#fca5a5]">
+    <span className="inline-flex min-h-9 items-center gap-2 rounded-full border border-red-200 bg-red-50 px-3 font-mono text-xs font-medium uppercase tracking-[0.07em] text-red-800">
       <X width={14} height={14} />
       Scan failed
     </span>
@@ -66,16 +66,16 @@ function MetaChips({ finding }: { finding: Finding }) {
   return (
     <div className="mb-3 flex flex-wrap items-center gap-2.5">
       <UrgencyBadge urgency={finding.urgency} />
-      <span className="rounded-md border border-edge bg-slate-400/10 px-2 py-0.5 font-mono text-xs text-ink-muted">
+      <span className="rounded-md border border-edge bg-canvas-deep px-2 py-0.5 font-mono text-xs text-ink-muted">
         {scannerLabel(finding.scanner)}
       </span>
       {location && (
-        <span className="rounded-md border border-edge bg-slate-400/10 px-2 py-0.5 font-mono text-xs text-ink-muted [overflow-wrap:anywhere]">
+        <span className="rounded-md border border-edge bg-canvas-deep px-2 py-0.5 font-mono text-xs text-ink-muted [overflow-wrap:anywhere]">
           {location}
         </span>
       )}
       {finding.package && finding.file && (
-        <span className="rounded-md border border-edge bg-slate-400/10 px-2 py-0.5 font-mono text-xs text-ink-muted [overflow-wrap:anywhere]">
+        <span className="rounded-md border border-edge bg-canvas-deep px-2 py-0.5 font-mono text-xs text-ink-muted [overflow-wrap:anywhere]">
           {finding.version ? `${finding.package}@${finding.version}` : finding.package}
         </span>
       )}
@@ -93,7 +93,7 @@ function FindingCard({ finding }: { finding: Finding }) {
   const explanation = rows.filter(([, value]) => Boolean(value));
 
   return (
-    <article className="rounded-[18px] border border-edge bg-gradient-to-b from-panel/90 to-panel-soft/90 p-[clamp(18px,3vw,26px)]">
+    <article className="min-w-0 rounded-[18px] border border-edge bg-panel p-[clamp(18px,3vw,26px)]">
       <MetaChips finding={finding} />
       <h3 className="m-0 text-[19px] font-semibold leading-[1.35] tracking-[-0.01em] text-ink [overflow-wrap:anywhere]">
         {finding.message || finding.rule_id || "Finding"}
@@ -107,7 +107,7 @@ function FindingCard({ finding }: { finding: Finding }) {
             </span>
             <CopyButton text={finding.snippet} label="Copy snippet" />
           </div>
-          <pre className="m-0 overflow-x-auto p-4 font-mono text-[13px] leading-[1.55] text-[#dce6f5]">
+          <pre className="m-0 overflow-x-auto p-4 font-mono text-[13px] leading-[1.55] text-ink-soft">
             <code>{finding.snippet}</code>
           </pre>
         </div>
@@ -236,7 +236,7 @@ function ReportView({ report }: { report: Report }) {
       {warnings.length > 0 && (
         <div
           role="status"
-          className="mb-6 flex items-start gap-3 rounded-2xl border border-amber-400/35 bg-amber-500/10 px-4 py-4 text-sm leading-[1.55] text-[#fde68a]"
+          className="mb-6 flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-4 text-sm leading-[1.55] text-amber-900"
         >
           <AlertTriangle className="mt-0.5 shrink-0" width={18} height={18} />
           <ul className="m-0 grid list-disc gap-1 pl-[18px]">
@@ -248,7 +248,7 @@ function ReportView({ report }: { report: Report }) {
       )}
 
       <div
-        className="mb-10 grid grid-cols-1 overflow-hidden rounded-2xl border border-edge bg-canvas/45 sm:grid-cols-3"
+        className="mb-10 grid grid-cols-1 overflow-hidden rounded-2xl border border-edge bg-panel sm:grid-cols-3"
         aria-label="Report summary"
       >
         <Metric label="Active findings" value={String(findings.length)} />
@@ -268,9 +268,9 @@ function ReportView({ report }: { report: Report }) {
             {findings.length === 1 ? "1 active" : `${findings.length} active`}
           </span>
         </div>
-        <div className="grid gap-4">
+        <div className="grid grid-cols-1 gap-4">
           {findings.length === 0 ? (
-            <div className="rounded-2xl border border-edge bg-panel/55 px-6 py-7 text-[15px] leading-[1.6] text-ink-soft">
+            <div className="rounded-2xl border border-edge bg-panel px-6 py-7 text-[15px] leading-[1.6] text-ink-soft">
               No active findings in the checks that ran. No findings does not mean
               the app is secure.
             </div>
@@ -283,7 +283,7 @@ function ReportView({ report }: { report: Report }) {
       </section>
 
       {dismissed.length > 0 && (
-        <details className="group mt-8 rounded-2xl border border-edge bg-canvas/40">
+        <details className="group mt-8 rounded-2xl border border-edge bg-panel">
           <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2.5 px-[18px] py-3.5 text-sm text-ink-soft [&::-webkit-details-marker]:hidden">
             <ChevronRight
               className="shrink-0 text-ink-muted transition-transform duration-200 group-open:rotate-90"
@@ -292,7 +292,7 @@ function ReportView({ report }: { report: Report }) {
             />
             <span>Checked and dismissed ({dismissed.length})</span>
           </summary>
-          <div className="grid gap-3 px-[18px] pb-[18px]">
+          <div className="grid grid-cols-1 gap-3 px-[18px] pb-[18px]">
             {dismissed.map((finding, index) => (
               <DismissedItem
                 key={`${finding.rule_id}-${index}`}
@@ -373,7 +373,10 @@ export default function ReportPage() {
       </a>
       <Header mode="report" />
 
-      <main id="main" className="py-[clamp(40px,7vw,64px)] pb-10">
+      <main
+        id="main"
+        className="pt-[clamp(96px,10vw,124px)] pb-12"
+      >
         {state.kind === "loading" && (
           <div
             role="status"
@@ -386,7 +389,7 @@ export default function ReportPage() {
         )}
 
         {state.kind === "error" && (
-          <div className="mx-auto mt-[10vh] max-w-[560px] rounded-[22px] border border-danger/35 bg-red-500/10 p-7 text-center">
+          <div className="mx-auto mt-[10vh] max-w-[560px] rounded-[22px] border border-red-200 bg-red-50 p-7 text-center">
             <h1 className="m-0 mb-2 text-[22px] font-semibold tracking-[-0.02em] text-ink">
               Report not found
             </h1>
@@ -395,7 +398,7 @@ export default function ReportPage() {
                 "This report link is invalid or has expired. Start a new scan to get a fresh report."}
             </p>
             <Link
-              className="inline-flex min-h-11 items-center justify-center rounded-[10px] border border-edge-strong px-4 text-sm font-medium text-ink transition-colors hover:border-ink-muted hover:bg-slate-400/10"
+              className="inline-flex min-h-11 items-center justify-center rounded-[10px] border border-edge-strong px-4 text-sm font-medium text-ink transition-colors hover:border-ink-muted hover:bg-canvas-deep"
               to="/"
             >
               Start a new scan
