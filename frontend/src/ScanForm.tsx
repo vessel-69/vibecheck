@@ -54,8 +54,8 @@ export default function ScanForm() {
           </h2>
           <p className="m-0 max-w-[46ch] text-[15px] leading-[1.7] text-ink-muted">
             Hosted scanning is not connected on this deployment. Install
-            VibeCheck on your machine with pip, pipx, or npm, then point it at a
-            public GitHub repository or local directory.
+            vessel-69 with pip, pipx, or npm, then point it at a public GitHub
+            repo or a local directory.
           </p>
           <ul className="mt-7 grid list-none gap-3 p-0">
             {[
@@ -112,8 +112,8 @@ export default function ScanForm() {
               height={15}
             />
             <span>
-              Scans run locally. With <code>--no-llm</code> nothing goes to an
-              LLM; with an API key, only redacted finding snippets go to your
+              Scans run locally. With <code>--no-llm</code>, nothing goes to an
+              LLM. With an API key, only redacted finding snippets go to your
               chosen provider.
             </span>
           </p>

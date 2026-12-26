@@ -15,21 +15,21 @@ const CHECKS: Check[] = [
     index: "01",
     title: ["Hardcoded", "secrets"],
     tool: "Gitleaks",
-    body: "Finds API keys, tokens, and credentials left in source files. Anything that looks like a secret is masked as [REDACTED:<rule_id>] before it is stored or sent to an LLM.",
+    body: "Finds API keys, tokens, and credentials left in source files. Matches are masked as [REDACTED:<rule_id>] before the report is saved or sent to an LLM.",
   },
   {
     id: "deps",
     index: "02",
     title: ["Vulnerable", "packages"],
     tool: "OSV-Scanner",
-    body: "Reads lockfiles and checks installed package versions against the OSV database. If the database is stale or a lockfile is missing, the report says so instead of guessing.",
+    body: "Reads lockfiles and checks installed package versions against the OSV database. If the database is stale or a lockfile is missing, the report says so.",
   },
   {
     id: "patterns",
     index: "03",
     title: ["Risky code", "patterns"],
     tool: "Semgrep",
-    body: "Runs a fixed Semgrep ruleset for common JavaScript and TypeScript risks. The report lists what was checked and what was not, so the gaps stay visible.",
+    body: "Runs a fixed Semgrep ruleset for common JavaScript and TypeScript risks. The report lists what was checked and what was not.",
   },
 ];
 
@@ -287,7 +287,7 @@ function PinnedChecks() {
       aria-labelledby="checks-heading"
     >
       <h2 id="checks-heading" className="sr-only">
-        What VibeCheck checks
+        What vessel-69 checks
       </h2>
       <div className="checks-stick">
         <div className="checks-track">

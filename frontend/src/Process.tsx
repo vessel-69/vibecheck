@@ -17,8 +17,8 @@ const STAGES: Stage[] = [
   {
     badge: "01",
     label: "Stage / Fetch",
-    title: ["A shallow copy,", "then gone."],
-    body: "VibeCheck downloads a depth-1 copy of the public repo into a temporary directory, checks it against the size cap, and deletes it when the scan ends.",
+    title: ["Clone the repo,", "then delete it."],
+    body: "vessel-69 clones the public repo at depth 1 into a temporary directory, checks its size against the limit, and deletes it when the scan finishes.",
     items: ["Depth-1 clone", "100 MB default cap", "Deleted after scan"],
     kind: "fetch",
     caption: ["Workspace", "Temporary copy"],
@@ -26,8 +26,8 @@ const STAGES: Stage[] = [
   {
     badge: "02",
     label: "Stage / Scan",
-    title: ["Three scanners,", "no network."],
-    body: "Gitleaks, Semgrep and OSV-Scanner run inside a locked-down container with no network, a read-only source mount, and all capabilities dropped.",
+    title: ["Run three scanners,", "no network."],
+    body: "Gitleaks, Semgrep, and OSV-Scanner run in a container with no network, a read-only source mount, and all capabilities dropped.",
     items: ["Gitleaks secrets", "Semgrep patterns", "OSV-Scanner lockfiles"],
     kind: "scan",
     caption: ["Container", "No network"],
@@ -35,8 +35,8 @@ const STAGES: Stage[] = [
   {
     badge: "03",
     label: "Stage / Explain",
-    title: ["Redacted first,", "then explained."],
-    body: "Secrets are masked as [REDACTED:<rule_id>] before anything else happens. If AI is enabled, one batched request turns findings into plain language and fix prompts; failures fall back to raw findings.",
+    title: ["Mask secrets,", "then explain."],
+    body: "Secrets are masked as [REDACTED:<rule_id>] first. If AI is enabled, one batched request turns findings into plain language and fix prompts. If that request fails, the report keeps the raw findings.",
     items: ["Secrets masked", "One batched request", "Raw fallback on error"],
     kind: "explain",
     caption: ["AI reviewer", "Optional"],
@@ -44,8 +44,8 @@ const STAGES: Stage[] = [
   {
     badge: "04",
     label: "Stage / Report",
-    title: ["Ranked, linked,", "ready to fix."],
-    body: "Findings are ordered by urgency with file, line, and a copyable fix prompt. If a scanner fails or skips a check, the report says so with a warning banner.",
+    title: ["Rank findings,", "add fix prompts."],
+    body: "Findings are ordered by urgency with file, line, and a copyable fix prompt. If a scanner fails or skips a check, the report shows a warning.",
     items: ["Priority ordered", "Copyable fix prompts", "Warnings never hidden"],
     kind: "report",
     caption: ["Report", "Share by link"],
@@ -245,9 +245,9 @@ function StaticProcess() {
             </span>
           </h2>
           <p className="m-0 max-w-[42ch] text-[15px] leading-[1.7] text-ink-muted md:text-right">
-            Each scan moves through four stages. The container does the
-            scanning; AI explanations are optional and only see redacted
-            findings.
+            A scan goes through four stages, from cloning the repo to producing
+            the report. The container does the scanning. AI explanations are
+            optional and only see redacted findings.
           </p>
         </div>
 
@@ -329,9 +329,9 @@ function PinnedProcess() {
             data-reveal
             className="rv m-0 max-w-[40ch] text-[15px] leading-[1.72] text-ink-muted md:text-right"
           >
-            Four stages move a scan from clone to report. The container does
-            the scanning; AI explanations are optional and only see redacted
-            findings.
+            A scan goes through four stages, from cloning the repo to producing
+            the report. The container does the scanning. AI explanations are
+            optional and only see redacted findings.
           </p>
         </div>
       </div>

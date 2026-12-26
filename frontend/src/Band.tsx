@@ -93,7 +93,7 @@ export function Band({ reduced }: { reduced: boolean }) {
       <div className="shell relative flex h-full flex-col justify-end gap-10 pb-[clamp(40px,7vh,72px)] pt-28 md:flex-row md:items-end md:justify-between">
         <div className="rv max-w-[760px]" data-reveal>
           <p className="m-0 text-[12px] font-medium uppercase tracking-[0.16em] text-ink-muted">
-            Static scan · JS / TS repos
+            Static scans for JS and TS repos
           </p>
           <h2
             id="band-title"
@@ -194,38 +194,20 @@ export function SiteFooter() {
       className="relative overflow-hidden border-t border-edge bg-canvas"
     >
       <div className="shell pt-[clamp(44px,5vw,72px)]">
-        <div className="flex flex-col gap-7 rounded-[20px] border border-edge bg-panel p-[clamp(22px,3.4vw,38px)] shadow-[0_1px_2px_rgba(17,17,17,0.04)] md:flex-row md:items-center md:justify-between">
-          <div>
-            <p className="m-0 text-[clamp(1.15rem,1.9vw,1.45rem)] font-medium tracking-[-0.025em] text-ink">
-              Scan before you share.
-            </p>
-            <p className="mt-2.5 mb-0 max-w-[46ch] text-sm leading-[1.55] text-ink-muted">
-              Leaked secrets, vulnerable packages, and risky patterns, checked
-              before you ship. One report, raw or explained.
-            </p>
-          </div>
-          <a
-            className="inline-flex min-h-11 shrink-0 items-center justify-center self-start rounded-full bg-ink px-5 text-[13.5px] font-medium text-white no-underline transition-transform duration-200 hover:-translate-y-px md:self-auto"
-            href="#scan"
-          >
-            Run a scan
-          </a>
-        </div>
-
-        <div className="mt-[clamp(48px,6vw,76px)] grid gap-10 md:grid-cols-[minmax(0,1.5fr)_repeat(3,minmax(0,1fr))] lg:gap-14">
+        <div className="grid gap-10 md:grid-cols-[minmax(0,1.5fr)_repeat(3,minmax(0,1fr))] lg:gap-14">
           <div>
             <a
               className="inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold tracking-[-0.01em] text-ink no-underline"
               href="#hero"
-              aria-label="VibeCheck back to top"
+              aria-label="vessel-69 back to top"
             >
-              VibeCheck
+              vessel-69
             </a>
             <p className="mt-3 mb-0 max-w-[28ch] text-sm leading-[1.6] text-ink-muted">
               Static security scans for JavaScript and TypeScript apps.
             </p>
             <p className="mt-2.5 mb-0 text-sm text-ink-muted">
-              © 2026 VibeCheck
+              © 2026 vessel-69
             </p>
           </div>
 
@@ -261,7 +243,7 @@ export function SiteFooter() {
               Disclaimer
             </p>
             <p className="mt-2 mb-0 max-w-[52ch] text-[13px] leading-[1.6] text-ink-muted">
-              No findings does not mean the app is secure. VibeCheck is a
+              No findings does not mean the app is secure. vessel-69 is a
               static scanner, not a penetration test.
             </p>
           </div>
@@ -294,8 +276,8 @@ export function SiteFooter() {
       </div>
 
       <div className="footer-wordmark" aria-hidden="true">
-        <span className="footer-wordmark-base">vibecheck</span>
-        <span className="footer-wordmark-dots">vibecheck</span>
+        <span className="footer-wordmark-base">vessel-69</span>
+        <span className="footer-wordmark-dots">vessel-69</span>
       </div>
     </footer>
   );

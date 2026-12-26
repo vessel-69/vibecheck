@@ -271,8 +271,8 @@ function ReportView({ report }: { report: Report }) {
         <div className="grid grid-cols-1 gap-4">
           {findings.length === 0 ? (
             <div className="rounded-2xl border border-edge bg-panel px-6 py-7 text-[15px] leading-[1.6] text-ink-soft">
-              No active findings in the checks that ran. No findings does not mean
-              the app is secure.
+              No active findings in the checks that ran. That does not mean the
+              app is secure.
             </div>
           ) : (
             findings.map((finding, index) => (
@@ -350,7 +350,7 @@ export default function ReportPage() {
       setState({
         kind: "error",
         message:
-          "This report link is invalid or has expired. Start a new scan to get a fresh report.",
+          "This report link is invalid or has expired. Run a scan to get a new report.",
       });
       return;
     }
@@ -395,7 +395,7 @@ export default function ReportPage() {
             </h1>
             <p className="m-0 mb-[18px] text-sm text-ink-soft">
               {state.message ??
-                "This report link is invalid or has expired. Start a new scan to get a fresh report."}
+                "This report link is invalid or has expired. Run a scan to get a new report."}
             </p>
             <Link
               className="inline-flex min-h-11 items-center justify-center rounded-[10px] border border-edge-strong px-4 text-sm font-medium text-ink transition-colors hover:border-ink-muted hover:bg-canvas-deep"

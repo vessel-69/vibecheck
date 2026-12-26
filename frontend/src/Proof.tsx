@@ -35,10 +35,10 @@ export default function Proof() {
             data-reveal
             className="rv m-0 max-w-[48ch] text-[15px] leading-[1.72] text-ink-muted md:justify-self-end"
           >
-            Scans run with a 1 GB memory cap, one CPU, 128 process slots, and a
-            100 MB default repository cap. Every limit is configurable, and a
-            skipped check or scanner failure stays visible in the report instead
-            of turning into a clean result.
+            By default a scan gets 1 GB of memory, one CPU, 128 process slots,
+            and a 100 MB repo limit. You can change any of these. If a scanner
+            fails or a check is skipped, the report says so instead of showing a
+            clean result.
           </p>
         </div>
 
@@ -69,7 +69,7 @@ export default function Proof() {
           data-reveal
           className="rv mt-4 font-mono text-xs leading-normal text-ink-faint"
         >
-          Default limits. Every cap can be changed with environment variables.
+          Default limits. Change any of them with environment variables.
         </p>
       </div>
     </section>

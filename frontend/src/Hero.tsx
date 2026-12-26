@@ -318,8 +318,8 @@ export default function Hero({ reduced }: { reduced: boolean }) {
           before you share it.
         </h1>
         <p className="k-sub">
-          Secrets, vulnerable packages, risky patterns. Checked before you
-          share.
+          Find hardcoded secrets, vulnerable packages, and risky code before you
+          push or share.
         </p>
         <div className="k-cta glow-cta">
           <a href="#scan">Run a scan</a>

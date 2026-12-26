@@ -75,13 +75,13 @@ async function readError(response: Response): Promise<string> {
     /* non-JSON error body */
   }
   if (response.status === 404 || response.status === 405) {
-    return "Hosted scanning isn't connected on this deployment yet. Run VibeCheck locally from the README.";
+    return "Hosted scanning isn't connected on this deployment yet. Run vessel-69 locally from the README.";
   }
   if (response.status === 429) {
     return "Daily scan limit reached. Try again tomorrow.";
   }
   if (response.status >= 500) {
-    return "The scan service failed before starting. Try again later or run VibeCheck locally.";
+    return "The scan service failed before starting. Try again later or run vessel-69 locally.";
   }
   return "The scan could not be started. Check the repository URL and try again.";
 }
@@ -121,7 +121,7 @@ export async function submitScan(repoUrl: string): Promise<SubmitResponse> {
     data = (await response.json()) as SubmitResponse;
   } catch {
     throw new ApiError(
-      "Hosted scanning isn't connected on this deployment yet. Run VibeCheck locally from the README.",
+      "Hosted scanning isn't connected on this deployment yet. Run vessel-69 locally from the README.",
       response.status
     );
   }

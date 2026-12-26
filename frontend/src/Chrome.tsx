@@ -22,16 +22,16 @@ export function Header({ mode }: { mode: "home" | "report" }) {
         aria-label="Primary"
         className={
           mode === "home"
-            ? "mx-auto flex max-w-[1440px] items-center justify-center gap-[clamp(18px,2.6vw,40px)] px-4 pt-2 text-[13.5px] max-[760px]:justify-between max-[760px]:px-[18px]"
-            : "shell flex items-center justify-between pt-2 text-[13.5px]"
+            ? "mx-auto flex max-w-[1440px] items-center justify-center gap-[clamp(18px,2.6vw,40px)] px-4 py-2 text-[13.5px] max-[760px]:justify-between max-[760px]:px-[18px]"
+            : "shell flex items-center justify-between py-2 text-[13.5px]"
         }
       >
         <Link
           className="mr-2.5 inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold tracking-[-0.01em] text-ink no-underline max-[760px]:mr-0"
           to="/"
-          aria-label="VibeCheck home"
+          aria-label="vessel-69 home"
         >
-          VibeCheck
+          vessel-69
         </Link>
 
         {mode === "home" ? (
@@ -53,14 +53,6 @@ export function Header({ mode }: { mode: "home" | "report" }) {
               href="#scan-disclosure"
             >
               Privacy
-            </a>
-            <a
-              className="hidden min-h-11 items-center text-[#3a3a3a] no-underline transition-colors hover:text-black min-[761px]:inline-flex"
-              href="https://github.com/vessel-69/vibecheck"
-              target="_blank"
-              rel="noreferrer noopener"
-            >
-              GitHub
             </a>
             <div className="flex items-center gap-2 min-[761px]:contents">
               <button
@@ -90,10 +82,12 @@ export function Header({ mode }: { mode: "home" | "report" }) {
               </button>
               <a
                 className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-ink px-[21px] py-[10px] font-medium text-white no-underline transition-transform duration-200 hover:-translate-y-px"
-                href="#scan"
+                href="https://github.com/vessel-69/vibecheck"
+                target="_blank"
+                rel="noreferrer noopener"
                 onClick={closeMenu}
               >
-                Run a scan
+                GitHub
               </a>
             </div>
           </>
@@ -128,17 +122,6 @@ export function Header({ mode }: { mode: "home" | "report" }) {
                 </a>
               </li>
             ))}
-            <li>
-              <a
-                className="flex min-h-11 items-center rounded-xl px-3 text-ink-soft no-underline transition-colors hover:bg-canvas-deep hover:text-ink"
-                href="https://github.com/vessel-69/vibecheck"
-                target="_blank"
-                rel="noreferrer noopener"
-                onClick={closeMenu}
-              >
-                GitHub
-              </a>
-            </li>
           </ul>
         </div>
       )}
