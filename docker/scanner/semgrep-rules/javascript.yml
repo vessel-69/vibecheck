@@ -1,0 +1,63 @@
+rules:
+  - id: vibecheck-js-eval
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: "Calling eval() runs attacker-controlled strings as JavaScript."
+    metadata:
+      category: security
+      cwe: "CWE-95"
+    pattern: eval(...)
+
+  - id: vibecheck-js-function-constructor
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: "The Function constructor builds code from strings and behaves like eval()."
+    metadata:
+      category: security
+      cwe: "CWE-95"
+    pattern: new Function(...)
+
+  - id: vibecheck-js-inner-html
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: "Writing HTML through innerHTML/outerHTML/document.write can enable cross-site scripting (XSS)."
+    metadata:
+      category: security
+      cwe: "CWE-79"
+    pattern-either:
+      - pattern: $EL.innerHTML = $X
+      - pattern: $EL.outerHTML = $X
+      - pattern: document.write(...)
+
+  - id: vibecheck-js-dangerously-set-inner-html
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: "dangerouslySetInnerHTML writes raw HTML into the page and can enable XSS."
+    metadata:
+      category: security
+      cwe: "CWE-79"
+    pattern-regex: 'dangerouslySetInnerHTML=\{\{__html:'
+
+  - id: vibecheck-js-child-process-exec
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: "child_process.exec runs a shell command; untrusted input can lead to command injection."
+    metadata:
+      category: security
+      cwe: "CWE-78"
+    pattern-either:
+      - pattern: require('child_process').exec(...)
+      - pattern: require('child_process').execSync(...)
+      - pattern: require("child_process").exec(...)
+      - pattern: require("child_process").execSync(...)
+
+  - id: vibecheck-js-weak-hash
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: "MD5 and SHA-1 are weak for security uses such as password or signature hashing."
+    metadata:
+      category: security
+      cwe: "CWE-328"
+    pattern-either:
+      - pattern: crypto.createHash("md5")
+      - pattern: crypto.createHash("sha1")
