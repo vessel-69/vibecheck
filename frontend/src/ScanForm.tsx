@@ -104,11 +104,11 @@ export default function ScanForm() {
           </ul>
         </div>
 
-        <div className="rounded-[22px] border border-white/10 bg-[linear-gradient(160deg,#111922_0%,#0b1117_100%)] p-[clamp(18px,2.6vw,26px)] text-white shadow-[0_30px_70px_-45px_rgba(17,17,17,0.85)] max-[560px]:rounded-[18px]">
+        <div className="rounded-[22px] border border-edge bg-panel p-[clamp(18px,2.6vw,26px)] text-ink shadow-panel max-[560px]:rounded-[18px]">
           <div
             role="group"
             aria-label="Install method"
-            className="flex flex-wrap items-center gap-0.5 border-b border-white/10"
+            className="flex flex-wrap items-center gap-0.5 border-b border-edge"
           >
             {INSTALL_METHODS.map((item, index) => (
               <button
@@ -116,16 +116,16 @@ export default function ScanForm() {
                 type="button"
                 aria-pressed={active === index}
                 onClick={() => choose(index)}
-                className={`relative px-3 py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors focus-visible:outline-[#f7f7f5] ${
+                className={`relative px-3 py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors focus-visible:outline-[#111111] ${
                   active === index
-                    ? "text-white"
-                    : "text-white/40 hover:text-white/70"
+                    ? "text-ink"
+                    : "text-ink-faint hover:text-ink-soft"
                 }`}
               >
                 {item.label}
                 {active === index && (
                   <span
-                    className="absolute inset-x-3 bottom-0 h-px bg-[#f59e0b]"
+                    className="absolute inset-x-3 bottom-0 h-[2px] rounded-full bg-ink"
                     aria-hidden="true"
                   />
                 )}
@@ -133,15 +133,15 @@ export default function ScanForm() {
             ))}
           </div>
 
-          <div className="mt-4 overflow-hidden rounded-[14px] border border-white/10 bg-[#070d12] shadow-[inset_0_1px_0_rgba(255,255,255,0.03)]">
-            <div className="flex items-center justify-between border-b border-white/[0.07] px-4 py-2 font-mono text-[10px] uppercase tracking-[0.16em] text-white/35">
+          <div className="mt-4 overflow-hidden rounded-[14px] border border-edge bg-canvas-deep">
+            <div className="flex items-center justify-between border-b border-edge px-4 py-2 font-mono text-[10px] uppercase tracking-[0.16em] text-ink-faint">
               <span>{method.label}</span>
               <span>bash</span>
             </div>
             <div className="flex min-h-[84px] items-center gap-3 px-4 py-4">
-              <code className="min-w-0 flex-1 whitespace-pre-wrap break-words font-mono text-[13px] leading-[1.65] text-[#f4f4f5]">
+              <code className="min-w-0 flex-1 whitespace-pre-wrap break-words font-mono text-[13px] leading-[1.65] text-ink">
                 <span aria-hidden="true">
-                  <span className="select-none text-[#f59e0b]">$ </span>
+                  <span className="select-none text-ink-faint">$ </span>
                   {typed}
                   {!done && <span className="terminal-cursor" aria-hidden="true" />}
                 </span>
@@ -161,28 +161,28 @@ export default function ScanForm() {
             </div>
           </div>
 
-          <p className="mt-3 min-h-[2.9em] max-w-[46ch] text-[13px] leading-[1.55] text-white/50">
+          <p className="mt-3 min-h-[2.9em] max-w-[46ch] text-[13px] leading-[1.55] text-ink-muted">
             {method.hint}
           </p>
-          <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] leading-[1.6] text-white/35">
+          <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] leading-[1.6] text-ink-faint">
             <span className="uppercase tracking-[0.12em]">Then scan</span>
-            <code className="text-white/65">
+            <code className="text-ink-soft">
               vibecheck scan &lt;url|dir&gt; --no-llm --format json
             </code>
           </p>
 
           <p
             id="scan-disclosure"
-            className="mt-5 flex items-start gap-2.5 border-t border-white/10 pt-4 text-[13px] leading-[1.55] text-white/50"
+            className="mt-5 flex items-start gap-2.5 border-t border-edge pt-4 text-[13px] leading-[1.55] text-ink-muted"
           >
             <Lock
-              className="mt-0.5 shrink-0 text-white/35"
+              className="mt-0.5 shrink-0 text-ink-faint"
               width={15}
               height={15}
             />
             <span>
               Scans run locally. With{" "}
-              <code className="rounded bg-white/10 px-1 py-0.5 font-mono text-[12px] text-white/75">
+              <code className="rounded border border-edge bg-white px-1 py-0.5 font-mono text-[12px] text-ink-soft">
                 --no-llm
               </code>
               , nothing goes to an LLM. With an API key, only redacted finding
@@ -191,7 +191,7 @@ export default function ScanForm() {
           </p>
 
           <a
-            className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm text-white/70 no-underline underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:outline-[#f7f7f5]"
+            className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm text-ink-soft no-underline underline-offset-4 transition-colors hover:text-ink hover:underline"
             href="https://github.com/vessel-69/vibecheck/blob/main/SETUP.md"
             target="_blank"
             rel="noreferrer noopener"

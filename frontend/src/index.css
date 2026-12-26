@@ -1134,7 +1134,7 @@
   height: 1.05em;
   margin-left: 2px;
   vertical-align: -0.14em;
-  background: #f59e0b;
+  background: #111111;
   animation: terminal-blink 1s steps(2, start) infinite;
 }
 .terminal-copy-in {

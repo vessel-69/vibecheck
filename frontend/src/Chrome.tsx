@@ -187,10 +187,10 @@ export function CopyButton({
       aria-label={copied ? "Copied" : label}
       className={
         isTerminal
-          ? `inline-flex h-9 w-9 items-center justify-center rounded-[9px] border text-xs font-medium transition-colors focus-visible:outline-[#f7f7f5] ${
+          ? `inline-flex h-9 w-9 items-center justify-center rounded-[9px] border text-xs font-medium transition-colors focus-visible:outline-[#111111] ${
               copied
-                ? "border-white/30 bg-white/10 text-white"
-                : "border-white/15 bg-white/[0.06] text-white/70 hover:border-white/25 hover:bg-white/10 hover:text-white"
+                ? "border-ink bg-panel text-ink"
+                : "border-ink bg-ink text-white hover:bg-ink-soft"
             }`
           : `inline-flex min-h-11 min-w-11 items-center gap-1.5 rounded-lg border bg-transparent px-3 text-xs font-medium transition-colors ${
               copied
