@@ -30,6 +30,18 @@ export function Header({ mode }: { mode: "home" | "report" }) {
           className="mr-2.5 inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold tracking-[-0.01em] text-ink no-underline max-[760px]:mr-0"
           to="/"
           aria-label="VibeCheck home"
+          onClick={(event) => {
+            if (
+              event.metaKey ||
+              event.ctrlKey ||
+              event.shiftKey ||
+              event.altKey ||
+              event.button !== 0
+            ) {
+              return;
+            }
+            window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+          }}
         >
           VibeCheck
         </Link>

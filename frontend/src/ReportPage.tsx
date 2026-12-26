@@ -83,7 +83,14 @@ function MetaChips({ finding }: { finding: Finding }) {
   );
 }
 
+function findingContext(finding: Finding): string {
+  const title = finding.message || finding.rule_id || "Finding";
+  const location = locationLabel(finding);
+  return location ? `${title} at ${location}` : title;
+}
+
 function FindingCard({ finding }: { finding: Finding }) {
+  const context = findingContext(finding);
   const rows: Array<[string, string | null]> = [
     ["What could happen", finding.what_could_happen],
     ["Where", finding.where],
@@ -105,7 +112,10 @@ function FindingCard({ finding }: { finding: Finding }) {
             <span className="font-mono text-xs uppercase tracking-[0.1em] text-ink-muted">
               Snippet
             </span>
-            <CopyButton text={finding.snippet} label="Copy snippet" />
+            <CopyButton
+              text={finding.snippet}
+              label={`Copy snippet for ${context}`}
+            />
           </div>
           <pre className="m-0 overflow-x-auto p-4 font-mono text-[13px] leading-[1.55] text-ink-soft">
             <code>{finding.snippet}</code>
@@ -141,7 +151,10 @@ function FindingCard({ finding }: { finding: Finding }) {
             <span className="font-mono text-xs uppercase tracking-[0.1em] text-ink-muted">
               Copyable fix prompt
             </span>
-            <CopyButton text={finding.fix_prompt} label="Copy fix prompt" />
+            <CopyButton
+              text={finding.fix_prompt}
+              label={`Copy fix prompt for ${context}`}
+            />
           </div>
           <pre className="m-0 whitespace-pre-wrap rounded-[10px] border border-edge bg-code p-3 font-mono text-xs leading-[1.55] text-ink-soft [overflow-wrap:anywhere]">
             <code>{finding.fix_prompt}</code>
