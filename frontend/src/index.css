@@ -684,7 +684,10 @@
     linear-gradient(160deg, #ffffff, #f4f4f1);
 }
 .sv-report .sv-body {
-  gap: 11px;
+  gap: 10px;
+}
+.sv-report .sv-body > * {
+  flex-shrink: 0;
 }
 .sv-bar {
   display: flex;
@@ -896,8 +899,8 @@
   display: flex;
   min-width: 0;
   flex-direction: column;
-  gap: 3px;
-  padding: 10px 12px;
+  gap: 2px;
+  padding: 8px 12px;
   border-left: 1px solid rgba(17, 17, 17, 0.09);
 }
 .sv-report-summary > div:first-child {
@@ -905,7 +908,7 @@
 }
 .sv-report-num {
   color: #111111;
-  font-size: clamp(19px, 1.7vw, 24px);
+  font-size: clamp(18px, 1.5vw, 22px);
   font-variant-numeric: tabular-nums;
   font-weight: 600;
   letter-spacing: -0.04em;
@@ -915,8 +918,9 @@
   overflow: hidden;
   color: #6a6a6a;
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 10px;
   letter-spacing: 0.1em;
+  line-height: 1.2;
   text-overflow: ellipsis;
   text-transform: uppercase;
   white-space: nowrap;
@@ -928,8 +932,9 @@
   gap: 12px;
   color: #6a6a6a;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10.5px;
   letter-spacing: 0.12em;
+  line-height: 1.2;
   text-transform: uppercase;
 }
 .sv-report-head span:last-child {
@@ -945,9 +950,9 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 10px;
   overflow: hidden;
-  padding: 10px 12px;
+  padding: 9px 12px;
   border: 1px solid rgba(17, 17, 17, 0.12);
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.84);
@@ -980,12 +985,14 @@
   color: #111111;
   font-size: 13px;
   font-weight: 500;
+  line-height: 1.35;
 }
 .sv-report-row div span {
   overflow-wrap: anywhere;
   color: #6a6a6a;
   font-family: var(--font-mono);
   font-size: 11.5px;
+  line-height: 1.4;
 }
 .sv-report-tool {
   flex: none;
@@ -1023,7 +1030,7 @@
 }
 .sv-fix {
   margin-top: auto;
-  padding: 11px 13px;
+  padding: 10px 12px;
   border: 1px solid rgba(17, 17, 17, 0.1);
   border-radius: 10px;
   background: #f1f1ee;
@@ -1046,10 +1053,10 @@
   text-transform: uppercase;
 }
 .sv-fix p {
-  margin: 6px 0 0;
+  margin: 4px 0 0;
   color: #222222;
   font-size: 13px;
-  line-height: 1.5;
+  line-height: 1.45;
 }
 .static-stage-visual {
   position: relative;
@@ -1118,6 +1125,40 @@
   background-clip: text;
   clip-path: inset(67% 0 0 0);
   opacity: 0.5;
+}
+
+/* Install command terminal */
+.terminal-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: -0.14em;
+  background: #f59e0b;
+  animation: terminal-blink 1s steps(2, start) infinite;
+}
+.terminal-copy-in {
+  animation: terminal-copy-in 0.28s var(--ease) both;
+}
+@keyframes terminal-blink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes terminal-copy-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* Responsive */

@@ -132,9 +132,11 @@ export function Header({ mode }: { mode: "home" | "report" }) {
 export function CopyButton({
   text,
   label = "Copy",
+  appearance = "default",
 }: {
   text: string;
   label?: string;
+  appearance?: "default" | "terminal";
 }) {
   const [copied, setCopied] = useState(false);
   const timer = useRef<number | undefined>(undefined);
@@ -175,24 +177,35 @@ export function CopyButton({
     }, 1600);
   }
 
+  const isTerminal = appearance === "terminal";
+  const iconSize = isTerminal ? 15 : 13;
+
   return (
     <button
       type="button"
       onClick={copy}
       aria-label={copied ? "Copied" : label}
-      className={`inline-flex min-h-11 min-w-11 items-center gap-1.5 rounded-lg border bg-transparent px-3 text-xs font-medium transition-colors ${
-        copied
-          ? "border-ink/30 text-ink"
-          : "border-edge text-ink-soft hover:border-ink-muted hover:text-ink"
-      }`}
+      className={
+        isTerminal
+          ? `inline-flex h-9 w-9 items-center justify-center rounded-[9px] border text-xs font-medium transition-colors focus-visible:outline-[#f7f7f5] ${
+              copied
+                ? "border-white/30 bg-white/10 text-white"
+                : "border-white/15 bg-white/[0.06] text-white/70 hover:border-white/25 hover:bg-white/10 hover:text-white"
+            }`
+          : `inline-flex min-h-11 min-w-11 items-center gap-1.5 rounded-lg border bg-transparent px-3 text-xs font-medium transition-colors ${
+              copied
+                ? "border-ink/30 text-ink"
+                : "border-edge text-ink-soft hover:border-ink-muted hover:text-ink"
+            }`
+      }
     >
       {copied ? (
-        <Check width={13} height={13} />
+        <Check width={iconSize} height={iconSize} />
       ) : (
         <svg
           viewBox="0 0 24 24"
-          width={13}
-          height={13}
+          width={iconSize}
+          height={iconSize}
           fill="none"
           stroke="currentColor"
           strokeWidth={1.8}
@@ -204,7 +217,7 @@ export function CopyButton({
           <path d="M16 8V4H4v12h4" />
         </svg>
       )}
-      <span>{copied ? "Copied" : "Copy"}</span>
+      {!isTerminal && <span>{copied ? "Copied" : "Copy"}</span>}
       <span className="sr-only" role="status">
         {copied ? "Copied to clipboard." : ""}
       </span>
