@@ -1,5 +1,4 @@
 import { useEffect, useRef } from "react";
-import { BrandMark } from "./Chrome";
 import { ArrowUpRight } from "./Icons";
 
 function hash(a: number, b: number): number {
@@ -220,7 +219,6 @@ export function SiteFooter() {
               href="#hero"
               aria-label="VibeCheck back to top"
             >
-              <BrandMark width={18} height={20} />
               VibeCheck
             </a>
             <p className="mt-3 mb-0 max-w-[28ch] text-sm leading-[1.6] text-ink-muted">

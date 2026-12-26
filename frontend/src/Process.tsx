@@ -190,7 +190,7 @@ function StageVisual({ kind }: { kind: StageKind }) {
         </div>
         <div className="sv-fix">
           <span className="sv-mini">Copyable fix prompt</span>
-          <p>Revoke and replace this key first — deleting it from the code is not enough.</p>
+          <p>Revoke and replace this key first. Deleting it from the code is not enough.</p>
         </div>
       </div>
     </div>

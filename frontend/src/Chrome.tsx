@@ -2,33 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Check, X } from "./Icons";
 
-export function BrandMark({
-  width = 17,
-  height = 19,
-}: {
-  width?: number;
-  height?: number;
-}) {
-  return (
-    <svg
-      viewBox="0 0 18 20"
-      width={width}
-      height={height}
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path
-        fill="currentColor"
-        d="M9 1 1.5 4v6c0 4 3 7.5 7.5 9 4.5-1.5 7.5-5 7.5-9V4L9 1Z"
-      />
-      <path
-        fill="#f7f7f5"
-        d="m5.7 9.9 1.6 1.6 3.5-3.5 1.1 1.1-4.6 4.6-2.7-2.7z"
-      />
-    </svg>
-  );
-}
-
 export function Header({ mode }: { mode: "home" | "report" }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -58,7 +31,6 @@ export function Header({ mode }: { mode: "home" | "report" }) {
           to="/"
           aria-label="VibeCheck home"
         >
-          <BrandMark />
           VibeCheck
         </Link>
 

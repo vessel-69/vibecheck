@@ -318,7 +318,7 @@ export default function Hero({ reduced }: { reduced: boolean }) {
           before you share it.
         </h1>
         <p className="k-sub">
-          Secrets, vulnerable packages, risky patterns — checked before you
+          Secrets, vulnerable packages, risky patterns. Checked before you
           share.
         </p>
         <div className="k-cta glow-cta">

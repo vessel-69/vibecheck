@@ -22,15 +22,6 @@ function Base({ children, ...props }: IconProps & { children: ReactNode }) {
   );
 }
 
-export function ShieldCheck(props: IconProps) {
-  return (
-    <Base {...props}>
-      <path d="M12 3 4.5 6v5.5c0 4.4 3.1 7.9 7.5 9.5 4.4-1.6 7.5-5.1 7.5-9.5V6L12 3Z" />
-      <path d="m9 12 2.1 2.1L15.4 9.8" />
-    </Base>
-  );
-}
-
 export function LinkIcon(props: IconProps) {
   return (
     <Base {...props}>
