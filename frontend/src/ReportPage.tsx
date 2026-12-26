@@ -342,7 +342,7 @@ function ReportView({ report }: { report: Report }) {
           className="inline-flex min-h-11 items-center text-ink-muted underline-offset-4 hover:text-ink"
           to="/"
         >
-          Run a scan
+          Install &amp; Scan
         </Link>
       </footer>
     </div>
@@ -414,7 +414,7 @@ export default function ReportPage() {
               className="inline-flex min-h-11 items-center justify-center rounded-[10px] border border-edge-strong px-4 text-sm font-medium text-ink transition-colors hover:border-ink-muted hover:bg-canvas-deep"
               to="/"
             >
-              Run a scan
+              Install &amp; Scan
             </Link>
           </div>
         )}

@@ -142,7 +142,7 @@ function CheckBody({
       <p className="check-tool m-0">{check.tool}</p>
       <p className="check-body m-0">{check.body}</p>
       <a className="check-link" href="#scan" tabIndex={tabIndex}>
-        Run a scan
+        Install &amp; Scan
         <ArrowRight width={13} height={13} />
       </a>
     </>

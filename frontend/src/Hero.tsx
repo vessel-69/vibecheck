@@ -322,7 +322,7 @@ export default function Hero({ reduced }: { reduced: boolean }) {
           push or share.
         </p>
         <div className="k-cta glow-cta">
-          <a href="#scan">Run a scan</a>
+          <a href="#scan">Install &amp; Scan</a>
         </div>
       </div>
       <div className="k-logos" aria-label="Runs with">

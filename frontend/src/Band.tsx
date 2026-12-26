@@ -108,7 +108,7 @@ export function Band({ reduced }: { reduced: boolean }) {
           </h2>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
             <div className="glow-cta">
-              <a href="#scan">Run a scan</a>
+              <a href="#scan">Install &amp; Scan</a>
             </div>
             <a
               className="inline-flex min-h-11 items-center gap-1.5 text-sm text-ink-soft no-underline transition-colors hover:text-ink"
@@ -147,7 +147,7 @@ const FOOTER_GROUPS = [
     links: [
       { label: "What it checks", href: "#checks", external: false },
       { label: "How it works", href: "#process", external: false },
-      { label: "Run a scan", href: "#scan", external: false },
+      { label: "Install & Scan", href: "#scan", external: false },
     ],
   },
   {
