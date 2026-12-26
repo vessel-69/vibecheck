@@ -1,0 +1,26 @@
+[project]
+name = "vibecheck"
+version = "0.1.0"
+description = "Plain-language security scanner for AI-built JS/TS apps"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "httpx",
+    "pydantic>=2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+]
+
+[project.scripts]
+vibecheck = "vibecheck.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.14,<0.15"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
