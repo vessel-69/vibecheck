@@ -90,6 +90,9 @@ uv run vibecheck scan ./my-app
 | `SCAN_TIMEOUT_S` | `120` | CLI | Per-scanner container timeout. |
 | `CLONE_TIMEOUT_S` | `60` | CLI | Clone timeout. |
 | `REPORT_RETENTION_DAYS` | `7` | Planned web | How long hosted reports are kept. |
+| `TURNSTILE_SECRET_KEY` | unset | Frontend gate | Cloudflare Turnstile secret used to verify tokens and sign the visitor cookie. |
+| `VITE_TURNSTILE_SITE_KEY` | built-in widget key | Frontend build | Public Turnstile site key rendered on `gate.html`. |
+| `TURNSTILE_DOMAINS` | `vibecheck-plum-eight.vercel.app,localhost` | Frontend gate | Comma-separated hostnames accepted from Turnstile verification. |
 | `OSV_STALE_DAYS` | `14` | CLI | OSV offline database age that marks a scan partial. |
 
 `DB_PATH` is not an environment variable. `Config.db_path` is derived from `DATA_DIR` for planned web mode. Variables marked `Planned web` are already in `Config`, but the local CLI does not use them yet.
@@ -125,6 +128,14 @@ npm run preview
 ```
 
 The build command runs `tsc --noEmit && vite build` and writes to `frontend/dist`. During development, Vite proxies `/api`, `/healthz`, and `/r` to `http://127.0.0.1:8000`.
+
+### Cloudflare human check
+
+The deployed site uses Cloudflare Turnstile as a whole-site gate. `frontend/proxy.ts` checks the signed `vc_human` cookie on page requests. Unverified visitors are redirected to `gate.html`; that page renders Turnstile and posts the token to `frontend/api/turnstile/verify.ts`. The API verifies the token with Cloudflare, sets an `HttpOnly` cookie for 12 hours, and sends the visitor back to the requested path.
+
+Static assets, favicons, `gate.html`, and `/api/turnstile/verify` stay reachable without the cookie. The Turnstile widget must allow each hostname that serves the gate. Project env vars are set in Vercel for production, preview, and development.
+
+The Vite dev server does not run `proxy.ts` or the Vercel function. Use a linked `vercel dev` session with `vercel env pull` to test the complete gate locally. `npm run build` builds both `index.html` and `gate.html`.
 
 ## Tests
 

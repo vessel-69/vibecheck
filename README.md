@@ -90,6 +90,8 @@ Without `--no-llm`, if `LLM_API_KEY` is set, VibeCheck sends up to `MAX_EXPLAINE
 
 VibeCheck sends nothing, but your agent sends what it reads to its model, and some free models train on it.
 
+The website uses Cloudflare Turnstile to verify human visitors before serving page content. The check runs through Cloudflare and sets a signed cookie in your browser for 12 hours. The local CLI and scanner do not use Turnstile.
+
 ## How a scan runs
 
 1. A GitHub URL is validated as `https://github.com/{owner}/{repo}` and cloned with `git clone --depth 1 --no-tags` into a fresh temporary directory under `DATA_DIR`. A local directory is copied into a temporary directory. Symlinks are skipped and the copy is capped at `MAX_REPO_MB`.
