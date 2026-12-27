@@ -1,19 +1,53 @@
-import {
-  GATE_COOKIE,
-  GATE_TTL_SECONDS,
-  createHumanToken,
-  safeNext,
-} from "../../server/humanGate";
-
 export const config = { runtime: "edge" };
 
+const GATE_COOKIE = "vc_human";
+const GATE_TTL_SECONDS = 60 * 60 * 12;
 const SITEVERIFY_URL =
   "https://challenges.cloudflare.com/turnstile/v0/siteverify";
+const encoder = new TextEncoder();
 
 interface TurnstileOutcome {
   success?: boolean;
   hostname?: string;
   action?: string;
+}
+
+function toBase64Url(bytes: Uint8Array): string {
+  let binary = "";
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+async function createHumanToken(secret: string, now = Date.now()): Promise<string> {
+  const expires = Math.floor(now / 1000) + GATE_TTL_SECONDS;
+  const payload = `v1.${expires}`;
+  const key = await crypto.subtle.importKey(
+    "raw",
+    encoder.encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"]
+  );
+  const signed = await crypto.subtle.sign(
+    "HMAC",
+    key,
+    encoder.encode(`vibecheck-human:${payload}`)
+  );
+  return `${payload}.${toBase64Url(new Uint8Array(signed))}`;
+}
+
+function safeNext(value: unknown): string {
+  if (typeof value !== "string") return "/";
+  if (
+    !value.startsWith("/") ||
+    value.startsWith("//") ||
+    value.startsWith("/\\") ||
+    value.length > 2048 ||
+    /[\r\n]/.test(value)
+  ) {
+    return "/";
+  }
+  return value;
 }
 
 function configuredDomains(): string[] {
@@ -98,7 +132,7 @@ export default async function handler(request: Request): Promise<Response> {
     );
   }
 
-  const token = await createHumanToken();
+  const token = await createHumanToken(secret);
   const requestUrl = new URL(request.url);
   const secure =
     requestUrl.protocol === "https:" ||
